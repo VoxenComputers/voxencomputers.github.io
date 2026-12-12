@@ -1,0 +1,45 @@
+import type { SupabaseClient, User } from "@supabase/supabase-js";
+import type { AccountData } from "./commerce";
+
+const url = "https://sglbtrxofpefeqlofskj.supabase.co";
+const publishableKey = "sb_publishable_7e_T6asRFbXXo7sPk5TiuA_kxg1NGAx";
+
+export const callbackUrl = () => new URL("?account=1", location.href).href;
+
+let client: Promise<SupabaseClient> | undefined;
+export async function auth() {
+  client ??= import("@supabase/supabase-js").then(({ createClient }) =>
+    createClient(url, publishableKey, { auth: { flowType: "pkce" } }),
+  );
+  return (await client).auth;
+}
+
+export function browserAccount(user: User | null): AccountData {
+  return {
+    account: user
+      ? {
+          id: user.id,
+          name:
+            user.user_metadata.name ||
+            user.user_metadata.full_name ||
+            user.email ||
+            "Voxen customer",
+          email: user.email ?? "",
+          phone: "",
+          createdAt: user.created_at,
+          lastLoginAt: user.last_sign_in_at ?? "",
+        }
+      : null,
+    orders: [],
+  };
+}
+
+export async function googleEnabled() {
+  const response = await fetch(url + "/auth/v1/settings", {
+    headers: { apikey: publishableKey },
+  });
+  if (!response.ok)
+    throw new Error("Could not check Google sign-in. Try again.");
+  const settings = await response.json();
+  return settings.external?.google === true;
+}

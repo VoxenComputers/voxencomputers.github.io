@@ -111,6 +111,18 @@
   display: grid;
   gap: 14px;
 }
+.account-form,
+.account-heading {
+  width: min(100%, 480px);
+}
+.account-social {
+  border-top: 1px solid #34455d;
+  padding-top: 14px;
+}
+.account-social button {
+  width: 100%;
+  min-height: 44px;
+}
 .checkout-form p,
 .customer-commerce p {
   margin: 0;

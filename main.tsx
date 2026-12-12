@@ -492,6 +492,8 @@ const searchHref = (query: string) =>
   "#" + encodeURIComponent("Search?" + query);
 function route() {
   try {
+    if (new URLSearchParams(location.search).get("account") === "1")
+      return "Account";
     const page = decodeURIComponent(location.hash.slice(1));
     if (page === "Leased") return "Refurbished";
     return page === "Bulk orders" ? "All products" : page || "Home";
@@ -815,16 +817,14 @@ function App() {
             <span>Wishlist</span>
             {saved.length || ""}
           </a>
-          {connected && (
-            <a
-              href="#Account"
-              aria-label="My account"
-              aria-current={currentLink("Account")}
-            >
-              <UserRound />
-              <span>Account</span>
-            </a>
-          )}
+          <a
+            href="#Account"
+            aria-label="My account"
+            aria-current={currentLink("Account")}
+          >
+            <UserRound />
+            <span>Account</span>
+          </a>
           <a
             href="#Cart"
             aria-label={count ? `Cart, ${count} items` : "Cart"}

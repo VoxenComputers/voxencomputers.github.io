@@ -2,6 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, ReceiptText, UserRound } from "lucide-react";
 import { captureAttribution, commerce, rupees, shortDate } from "./commerce";
 import type { AccountData, LineInput, PublicOrder, Quote } from "./commerce";
+import {
+  auth,
+  browserAccount,
+  callbackUrl,
+  googleEnabled,
+} from "./storefront-auth";
 import "./storefront-commerce.css";
 
 const whatsapp = (message: string) =>
@@ -18,19 +24,57 @@ export function StoreAccount({
   const [data, setData] = useState<AccountData | null>(null);
   const [register, setRegister] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(
-    location.hash.includes("signin=error")
-      ? "Sign-in expired or was cancelled. Try again."
-      : "",
-  );
-  const [phoneMode, setPhoneMode] = useState(false);
-  const [codeSent, setCodeSent] = useState(false);
+  const [error, setError] = useState("");
   useEffect(() => {
-    if (connected)
-      commerce<AccountData>("account")
-        .then(setData)
-        .catch((err) => setError(err.message));
-  }, [connected]);
+    if (pending) return;
+    let active = true;
+    const query = new URLSearchParams(location.search);
+    const hash = new URLSearchParams(location.hash.slice(1));
+    const callback = query.get("account") === "1";
+    const failed =
+      query.has("error") ||
+      hash.has("error") ||
+      location.hash.includes("signin=error");
+    if (failed)
+      setError(
+        "This sign-in link expired or was cancelled. Try signing in again.",
+      );
+    const load = async () => {
+      // The OAuth and email callback has its own browser session on the static site.
+      if (connected && !callback) return commerce<AccountData>("account");
+      const { data, error } = await (await auth()).getSession();
+      if (error) throw error;
+      const account = browserAccount(data.session?.user ?? null);
+      if (query.has("code") && !account.account && !failed)
+        account.notice = "Sign in with your email and password to continue.";
+      return account;
+    };
+    load()
+      .then((result) => {
+        if (active) setData(result);
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active && callback) {
+          const url = new URL(location.href);
+          for (const key of [
+            "account",
+            "code",
+            "error",
+            "error_code",
+            "error_description",
+          ])
+            url.searchParams.delete(key);
+          if (!url.hash || hash.has("error")) url.hash = "Account";
+          history.replaceState(history.state, "", url);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [connected, pending]);
 
   async function signIn(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,12 +82,37 @@ export function StoreAccount({
     setBusy(true);
     const input = Object.fromEntries(new FormData(event.currentTarget));
     try {
-      setData(
-        await commerce<AccountData>(
-          register ? "account/register" : "account/login",
-          input,
-        ),
-      );
+      if (connected) {
+        setData(
+          await commerce<AccountData>(
+            register ? "account/register" : "account/login",
+            input,
+          ),
+        );
+      } else {
+        const credentials = {
+          email: String(input.email).trim(),
+          password: String(input.password),
+        };
+        const client = await auth();
+        const { data, error } = register
+          ? await client.signUp({
+              ...credentials,
+              options: {
+                data: { name: String(input.name).trim() },
+                emailRedirectTo: callbackUrl(),
+              },
+            })
+          : await client.signInWithPassword(credentials);
+        if (error) throw error;
+        setData({
+          ...browserAccount(data.session?.user ?? null),
+          notice:
+            register && !data.session
+              ? "Check your email for the confirmation link."
+              : undefined,
+        });
+      }
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -55,7 +124,13 @@ export function StoreAccount({
     setBusy(true);
     setError("");
     try {
-      setData(await commerce<AccountData>("account/logout", {}));
+      if (connected) {
+        setData(await commerce<AccountData>("account/logout", {}));
+      } else {
+        const { error } = await (await auth()).signOut({ scope: "local" });
+        if (error) throw error;
+        setData(browserAccount(null));
+      }
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -67,25 +142,24 @@ export function StoreAccount({
     setBusy(true);
     setError("");
     try {
-      const result = await commerce<{ url: string }>("auth/google", {});
-      location.assign(result.url);
-    } catch (err) {
-      setError((err as Error).message);
-      setBusy(false);
-    }
-  }
-
-  async function phone(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setBusy(true);
-    setError("");
-    const input = Object.fromEntries(new FormData(event.currentTarget));
-    try {
-      if (codeSent) setData(await commerce<AccountData>("auth/verify", input));
-      else {
-        await commerce("auth/phone", input);
-        setCodeSent(true);
+      if (connected) {
+        const result = await commerce<{ url: string }>("auth/google", {});
+        location.assign(result.url);
+        return;
       }
+      if (!(await googleEnabled())) {
+        setError(
+          "Google sign-in is currently unavailable. Sign in with email to continue.",
+        );
+        return;
+      }
+      const { error } = await (
+        await auth()
+      ).signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: callbackUrl() },
+      });
+      if (error) throw error;
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -100,13 +174,6 @@ export function StoreAccount({
         role="status"
         aria-label="Loading account"
       />
-    );
-  if (!connected)
-    return (
-      <section className="customer-commerce">
-        <h1>My account</h1>
-        <p>Accounts are available on the connected Voxen storefront.</p>
-      </section>
     );
   return (
     <section className="customer-commerce">
@@ -134,78 +201,37 @@ export function StoreAccount({
               Sign out
             </button>
           </div>
-          <h2>Your orders</h2>
-          {data.orders.length ? (
-            data.orders.map((order) => (
-              <details
-                className="commerce-box customer-order"
-                key={order.number}
-              >
-                <summary>
-                  <span>
-                    {order.number} · {shortDate(order.createdAt)}
-                  </span>
-                  <strong>
-                    {order.status} · {rupees(order.total)}
-                  </strong>
-                </summary>
-                <ul>
-                  {order.items.map((item) => (
-                    <li key={item.id}>
-                      {item.qty} × {item.name}
-                    </li>
-                  ))}
-                </ul>
-                {order.tracking && <p>Tracking {order.tracking}</p>}
-                <p>Payment {order.payment}</p>
-              </details>
-            ))
-          ) : (
-            <p>Enquiries you submit while signed in will appear here.</p>
-          )}
+          {connected && <h2>Your orders</h2>}
+          {connected &&
+            (data.orders.length ? (
+              data.orders.map((order) => (
+                <details
+                  className="commerce-box customer-order"
+                  key={order.number}
+                >
+                  <summary>
+                    <span>
+                      {order.number} · {shortDate(order.createdAt)}
+                    </span>
+                    <strong>
+                      {order.status} · {rupees(order.total)}
+                    </strong>
+                  </summary>
+                  <ul>
+                    {order.items.map((item) => (
+                      <li key={item.id}>
+                        {item.qty} × {item.name}
+                      </li>
+                    ))}
+                  </ul>
+                  {order.tracking && <p>Tracking {order.tracking}</p>}
+                  <p>Payment {order.payment}</p>
+                </details>
+              ))
+            ) : (
+              <p>Enquiries you submit while signed in will appear here.</p>
+            ))}
         </>
-      ) : phoneMode ? (
-        <form className="commerce-box account-form" onSubmit={phone}>
-          <h2>Sign in with phone</h2>
-          <label>
-            Mobile number
-            <input
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              placeholder="+919876543210"
-              readOnly={codeSent}
-              required
-            />
-          </label>
-          {codeSent && (
-            <label>
-              Verification code
-              <input
-                name="token"
-                autoComplete="one-time-code"
-                inputMode="numeric"
-                required
-              />
-            </label>
-          )}
-          <div className="commerce-actions">
-            <button type="submit" className="primary" disabled={busy}>
-              {busy ? "Please wait…" : codeSent ? "Verify code" : "Send code"}
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => {
-                setPhoneMode(false);
-                setCodeSent(false);
-                setError("");
-              }}
-            >
-              Sign in with email
-            </button>
-          </div>
-        </form>
       ) : (
         <form className="commerce-box account-form" onSubmit={signIn}>
           <h2>{register ? "Create an account" : "Sign in"}</h2>
@@ -232,7 +258,7 @@ export function StoreAccount({
               name="password"
               type="password"
               autoComplete={register ? "new-password" : "current-password"}
-              minLength={10}
+              minLength={register ? 10 : undefined}
               maxLength={128}
               required
             />
@@ -252,25 +278,11 @@ export function StoreAccount({
               {register ? "Use an existing account" : "Create an account"}
             </button>
           </div>
-          {(data?.providers?.google || data?.providers?.phone) && (
-            <div className="commerce-actions">
-              {data.providers.google && (
-                <button type="button" onClick={google} disabled={busy}>
-                  Continue with Google
-                </button>
-              )}
-              {data.providers.phone && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setPhoneMode(true);
-                    setError("");
-                  }}
-                  disabled={busy}
-                >
-                  Continue with phone
-                </button>
-              )}
+          {(!connected || data?.providers?.google) && (
+            <div className="account-social">
+              <button type="button" onClick={google} disabled={busy}>
+                Continue with Google
+              </button>
             </div>
           )}
         </form>
