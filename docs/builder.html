@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Custom PC builder | Voxen Computers</title>
+    <script>
+      const part = new URLSearchParams(location.search).get("part");
+      location.replace(
+        "./#Builder" + (part ? "?part=" + encodeURIComponent(part) : ""),
+      );
+    </script>
+  </head>
+  <body>
+    <a href="./#Builder">Custom PC builder</a>
+  </body>
+</html>
