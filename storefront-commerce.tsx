@@ -236,6 +236,16 @@ export function StoreAccount({
         <form className="commerce-box account-form" onSubmit={signIn}>
           <h2>{register ? "Create an account" : "Sign in"}</h2>
           {data?.notice && <p role="status">{data.notice}</p>}
+          <button
+            className="google-sign-in"
+            type="button"
+            onClick={google}
+            disabled={busy}
+          >
+            <img src="/google-sign-in.png" alt="" width={20} height={20} />
+            Continue with Google
+          </button>
+          <p className="account-divider">or use email</p>
           {register && (
             <label>
               Name
@@ -278,13 +288,6 @@ export function StoreAccount({
               {register ? "Use an existing account" : "Create an account"}
             </button>
           </div>
-          {(!connected || data?.providers?.google) && (
-            <div className="account-social">
-              <button type="button" onClick={google} disabled={busy}>
-                Continue with Google
-              </button>
-            </div>
-          )}
         </form>
       )}
     </section>

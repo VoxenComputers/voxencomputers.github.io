@@ -115,13 +115,41 @@
 .account-heading {
   width: min(100%, 480px);
 }
-.account-social {
-  border-top: 1px solid #34455d;
-  padding-top: 14px;
-}
-.account-social button {
+.account-form .google-sign-in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   width: 100%;
   min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #747775;
+  border-radius: 8px;
+  background: #fff;
+  color: #1f1f1f;
+  font:
+    500 14px/20px "Google Sans",
+    Arial,
+    sans-serif;
+}
+.account-form .google-sign-in:hover:not(:disabled) {
+  background: #f3f6fc;
+}
+.google-sign-in img {
+  flex: none;
+}
+.account-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #a9bdde;
+  font-size: 0.85rem;
+}
+.account-divider::before,
+.account-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #34455d;
 }
 .checkout-form p,
 .customer-commerce p {
