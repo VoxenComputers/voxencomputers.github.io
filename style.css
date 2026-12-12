@@ -916,10 +916,12 @@
 }
 
 .search-tags {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding-block: 10px;
   scrollbar-width: thin;
 }
@@ -1123,12 +1125,67 @@ article .price-pair {
   line-height: 1.6;
 }
 @media (max-width: 820px) {
+  html {
+    overflow-x: clip;
+  }
+  .shelf .gridcards,
+  .tiles,
+  .search-tags {
+    min-width: 0;
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+  }
+  .shelf .gridcards {
+    position: relative;
+  }
+  .top .search input,
+  .commerce-box :is(input, textarea),
+  .inner :is(select, textarea),
+  #part-search {
+    font-size: 16px;
+  }
   .search-tags > span {
     position: absolute;
     clip-path: inset(50%);
   }
   .footer-directory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  header .top.wrap {
+    width: calc(100% - 24px);
+    column-gap: 4px;
+  }
+  header .top > :is(button, a):not(:first-of-type) {
+    min-height: 44px;
+  }
+  header .top > button.mobile {
+    min-width: 32px;
+    min-height: 44px;
+    justify-content: center;
+  }
+  header .top > a:first-of-type {
+    min-width: 0;
+  }
+  header .top .logo {
+    width: clamp(80px, 26vw, 105px);
+  }
+  header .top .search {
+    min-height: 46px;
+  }
+  main .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+  main .tiles a {
+    min-width: 0;
+    text-align: center;
+    padding-inline: 6px;
+  }
+  main .tiles img {
+    height: clamp(88px, 26vw, 145px);
   }
 }
 @media (max-width: 580px) {
