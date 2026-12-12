@@ -1121,6 +1121,41 @@ function App() {
             </>
           ) : page === "Warranty" || page === "Returns" ? (
             <LaptopPolicy page={page} />
+          ) : page === "Privacy" ? (
+            <section className="laptop-policy">
+              <h2>Privacy policy</h2>
+              <p>
+                Voxen Computers uses Supabase to provide customer accounts.
+                Account information can include your name and email address,
+                including information provided when you sign in with Google.
+              </p>
+              <p>
+                To request account deletion or ask how your information is
+                handled, contact Voxen on WhatsApp.
+              </p>
+              <a className="primary" href="#Support">
+                Contact support <ArrowRight />
+              </a>
+            </section>
+          ) : page === "Terms" ? (
+            <section className="laptop-policy">
+              <h2>Terms &amp; conditions</h2>
+              <p>
+                Contact Voxen Computers for current product availability,
+                delivery and order details.
+              </p>
+              <p>
+                Laptop warranty and replacement details are available in our
+                policies.
+              </p>
+              <p>
+                <a href="#Warranty">Laptop warranty</a> ·{" "}
+                <a href="#Returns">Returns &amp; replacements</a>
+              </p>
+              <a className="primary" href="#Support">
+                Contact support <ArrowRight />
+              </a>
+            </section>
           ) : page === "Support" ? (
             <>
               <h2>Contact Voxen Computers</h2>

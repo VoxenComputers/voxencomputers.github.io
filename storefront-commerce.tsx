@@ -201,6 +201,16 @@ export function StoreAccount({
               Sign out
             </button>
           </div>
+          <a
+            className="account-link"
+            href={whatsapp(
+              "Hello Voxen Computers, I would like to request deletion of my account.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Request account deletion
+          </a>
           {connected && <h2>Your orders</h2>}
           {connected &&
             (data.orders.length ? (
@@ -288,6 +298,10 @@ export function StoreAccount({
               {register ? "Use an existing account" : "Create an account"}
             </button>
           </div>
+          <p className="account-legal">
+            Read our <a href="#Terms">Terms &amp; Conditions</a> and{" "}
+            <a href="#Privacy">Privacy Policy</a>.
+          </p>
         </form>
       )}
     </section>
