@@ -14,6 +14,27 @@ export async function auth() {
   return (await client).auth;
 }
 
+export async function deleteAccount() {
+  const current = await auth();
+  const { data, error } = await current.getSession();
+  if (error || !data.session)
+    throw new Error("Sign in again to delete your account.");
+  const response = await fetch(url + "/functions/v1/delete-account", {
+    method: "POST",
+    headers: {
+      apikey: publishableKey,
+      Authorization: `Bearer ${data.session.access_token}`,
+    },
+  });
+  if (!response.ok) {
+    const result = await response.json().catch(() => ({}));
+    throw new Error(
+      result.error || "Account deletion failed. Please contact support.",
+    );
+  }
+  await current.signOut({ scope: "local" });
+}
+
 export function browserAccount(user: User | null): AccountData {
   return {
     account: user

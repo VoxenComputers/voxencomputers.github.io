@@ -6,6 +6,7 @@ import {
   auth,
   browserAccount,
   callbackUrl,
+  deleteAccount,
   googleEnabled,
 } from "./storefront-auth";
 import "./storefront-commerce.css";
@@ -24,6 +25,7 @@ export function StoreAccount({
   const [data, setData] = useState<AccountData | null>(null);
   const [register, setRegister] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
     if (pending) return;
@@ -138,6 +140,23 @@ export function StoreAccount({
     }
   }
 
+  async function removeAccount() {
+    setBusy(true);
+    setError("");
+    try {
+      await deleteAccount();
+      setData({
+        ...browserAccount(null),
+        notice: "Your account has been deleted.",
+      });
+      setConfirmDelete(false);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function google() {
     setBusy(true);
     setError("");
@@ -201,16 +220,45 @@ export function StoreAccount({
               Sign out
             </button>
           </div>
-          <a
-            className="account-link"
-            href={whatsapp(
-              "Hello Voxen Computers, I would like to request deletion of my account.",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Request account deletion
-          </a>
+          {connected ? (
+            <a
+              className="account-link"
+              href={whatsapp(
+                "Hello Voxen Computers, I would like to request deletion of my account.",
+              )}
+            >
+              Request account deletion
+            </a>
+          ) : confirmDelete ? (
+            <div className="commerce-box account-form">
+              <h2>Delete your account?</h2>
+              <p>
+                Your login will be permanently deleted. Order and enquiry
+                records may be retained.
+              </p>
+              <div className="commerce-actions">
+                <button type="button" disabled={busy} onClick={removeAccount}>
+                  Permanently delete account
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => setConfirmDelete(false)}
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className="account-link"
+              disabled={busy}
+              onClick={() => setConfirmDelete(true)}
+            >
+              Delete account
+            </button>
+          )}
           {connected && <h2>Your orders</h2>}
           {connected &&
             (data.orders.length ? (
