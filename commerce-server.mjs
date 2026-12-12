@@ -28,7 +28,9 @@ import {
 import { SupabaseBridge, SupabaseDatabase } from "./supabase-bridge.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
-const port = Number(process.env.VOXEN_PORT || 8713);
+const port = Number(process.env.PORT || process.env.VOXEN_PORT || 8713);
+const hosted = process.env.NODE_ENV === "production";
+const publicOrigin = hosted ? new URL(process.env.VOXEN_ADMIN_ORIGIN || "").origin : "";
 const directory = resolve(root, process.env.VOXEN_DATA_DIR || "private");
 const dist = resolve(root, "dist");
 if (!existsSync(resolve(dist, "index.html")))
@@ -59,6 +61,8 @@ const signInProviders = {
 const oauth = new Map();
 const passwordPath = resolve(directory, "admin-login.txt");
 const adminOverride = process.env.VOXEN_ADMIN_PASSWORD;
+if (hosted && (!adminOverride || !supabase))
+  throw new Error("Production requires a configured admin password and Supabase connection.");
 if (!adminOverride && !existsSync(passwordPath)) {
   try {
     writeFileSync(passwordPath, randomBytes(24).toString("base64url") + "\n", {
@@ -99,7 +103,7 @@ function signOut(req, res, role) {
   sessions.delete(sessionKey(cookie(req, role)));
   res.setHeader(
     "Set-Cookie",
-    cookieName(role) + "=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0",
+    cookieName(role) + "=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0" + (hosted ? "; Secure" : ""),
   );
 }
 function startSession(req, res, role, accountId) {
@@ -119,7 +123,7 @@ function startSession(req, res, role, accountId) {
       "=" +
       token +
       "; HttpOnly; SameSite=Strict; Path=/; Max-Age=" +
-      lifetimes[role],
+      lifetimes[role] + (hosted ? "; Secure" : ""),
   );
 }
 function throttle(key, limit = 8, seconds = 600) {
@@ -523,6 +527,7 @@ const mime = {
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
   ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
 function staticFile(req, res, path) {
   requireThat(
@@ -542,8 +547,19 @@ function staticFile(req, res, path) {
       ? "/index.html"
       : decoded === "/admin" || decoded === "/admin/"
         ? "/admin.html"
-        : decoded;
+        : decoded.endsWith("/")
+          ? decoded + "index.html"
+          : decoded;
   const file = resolve(dist, "." + filename);
+  if (
+    !decoded.endsWith("/") &&
+    file.startsWith(dist + sep) &&
+    existsSync(resolve(file, "index.html")) &&
+    statSync(resolve(file, "index.html")).isFile()
+  ) {
+    res.writeHead(301, { Location: path + "/" }).end();
+    return;
+  }
   const type = mime[extname(file)];
   if (
     !file.startsWith(dist + sep) ||
@@ -564,6 +580,7 @@ function staticFile(req, res, path) {
   stream.pipe(res);
 }
 const hosts = new Set(["127.0.0.1:" + port, "localhost:" + port]);
+if (hosted) hosts.add(new URL(publicOrigin).host);
 createServer(async (req, res) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("X-Frame-Options", "DENY");
@@ -572,7 +589,7 @@ createServer(async (req, res) => {
     const host = req.headers.host;
     requireThat(hosts.has(host), "Use the local Voxen address.", 403);
     requireThat(
-      !req.headers.origin || req.headers.origin === "http://" + host,
+      !req.headers.origin || req.headers.origin === (hosted ? publicOrigin : "http://" + host),
       "This request must come from Voxen.",
       403,
     );
@@ -601,7 +618,7 @@ createServer(async (req, res) => {
           : "Voxen could not complete this request.",
     });
   }
-}).listen(port, "127.0.0.1", () => {
+}).listen(port, hosted ? "0.0.0.0" : "127.0.0.1", () => {
   console.log(
     "Voxen storefront http://127.0.0.1:" +
       port +

@@ -35,6 +35,15 @@ import { parseSearch } from "./catalog-search";
 import { commerce } from "./commerce";
 import type { LineInput } from "./commerce";
 import { StoreAccount, StoreCheckout } from "./storefront-commerce";
+import {
+  isGamingLaptop,
+  isPreownedCondition,
+  isRefurbishedLaptop,
+  pageHref,
+  productCondition as resolveProductCondition,
+  routeFromLocation,
+  SITE_ORIGIN,
+} from "./storefront-routes.mjs";
 type Media = {
   photos: string[];
   illustrative?: boolean;
@@ -377,37 +386,8 @@ const categories = [
   ["Tablets", "ipad.png"],
   ["Custom PCs", "pc2.webp"],
 ];
-// X1 lists these configurations as leased.
-const leasedIds = new Set([
-  "a8523383a0",
-  "b12036d565",
-  "35a18850b2",
-  "8f654bf655",
-  "01b374898c",
-  "118fd2b121",
-  "83b859c7ad",
-  "b902ddc70e",
-  "88e55efd1e",
-  "5a890a7205",
-  "2464290c41",
-  "dfe4643cdb",
-  "50ca1d3718",
-  "d0ce1f0379",
-  "3980ec8b55",
-]);
-
-function productCondition(product: Product) {
-  const condition =
-    product.condition === "Confirm with Voxen"
-      ? galleries[product.id]?.condition ||
-        (leasedIds.has(product.id) ? "Leased" : "")
-      : product.condition;
-  return condition === "Ex-lease" ? "Leased" : condition;
-}
-
-function isPreownedCondition(condition: string) {
-  return /^(?:refurbished|leased|used|renewed)$/i.test(condition);
-}
+const productCondition = (product: Product) =>
+  resolveProductCondition(product, galleries);
 
 type Collection = {
   title: string;
@@ -423,15 +403,12 @@ const collections: Record<string, Collection> = {
   Refurbished: {
     title: "Refurbished laptops",
     featured: ["a8523383a0", "35a18850b2", "01b374898c", "5a890a7205"],
-    includes: (p) =>
-      p.kind === "Laptops" && isPreownedCondition(productCondition(p)),
+    includes: (p) => isRefurbishedLaptop(p, galleries),
   },
   Gaming: {
     title: "Gaming laptops",
     featured: ["02f9a59b26", "ee9613d5aa", "d2394abccd", "7f75b1bb3f"],
-    includes: (p) =>
-      p.kind === "Laptops" &&
-      /gaming|alienware|victus|geforce|legion|predator/i.test(p.name),
+    includes: isGamingLaptop,
   },
   Workstations: {
     title: "Workstations",
@@ -454,8 +431,8 @@ const collections: Record<string, Collection> = {
     featured: ["0c518428cb", "ee7944cd02", "6afd71b971", "8de6523852"],
     includes: (p) =>
       p.kind === "Laptops" &&
-      !collections.Gaming.includes(p) &&
-      !collections.Refurbished.includes(p),
+      !isGamingLaptop(p) &&
+      !isRefurbishedLaptop(p, galleries),
   },
 };
 const slides = [
@@ -502,20 +479,7 @@ function persist<T>(
   }, [value]);
   return [value, set];
 }
-const go = (path: string) => (location.hash = encodeURIComponent(path));
-const searchHref = (query: string) =>
-  "#" + encodeURIComponent("Search?" + query);
-function route() {
-  try {
-    if (new URLSearchParams(location.search).get("account") === "1")
-      return "Account";
-    const page = decodeURIComponent(location.hash.slice(1));
-    if (page === "Leased") return "Refurbished";
-    return page === "Bulk orders" ? "All products" : page || "Home";
-  } catch {
-    return "Home";
-  }
-}
+const searchHref = (query: string) => pageHref("Search?" + query);
 
 const searchTags = [
   "Laptops under ₹30,000",
@@ -580,17 +544,35 @@ function App() {
   const catalogKinds = new Set(inventory.map((p) => p.kind));
   const find = (id: string) => inventory.find((p) => p.id === id);
   const [build, setBuild] = persist<LineInput[]>("vox-build-quote", []);
+  const [page, setPage] = useState(() =>
+      routeFromLocation(location, staticCatalog.products),
+    ),
+    [open, setOpen] = useState(false),
+    [q, setQ] = useState(""),
+    [slide, setSlide] = useState(0);
+  const href = React.useCallback(
+    (target: string) => pageHref(target, inventory, catalog?.details),
+    [inventory, catalog?.details],
+  );
+  const go = React.useCallback(
+    (path: string) => {
+      const nextUrl = href(path);
+      if (location.pathname + location.search !== nextUrl || location.hash) {
+        history.pushState(null, "", nextUrl);
+      }
+      setPage(path);
+      setOpen(false);
+      window.scrollTo(0, 0);
+    },
+    [href],
+  );
   const applyBuild = React.useCallback(
     (items: LineInput[]) => {
       setBuild(items);
       go("Checkout?build");
     },
-    [setBuild],
+    [setBuild, go],
   );
-  const [page, setPage] = useState(route),
-    [open, setOpen] = useState(false),
-    [q, setQ] = useState(""),
-    [slide, setSlide] = useState(0);
   const [savedIds, setSaved] = persist<string[]>("vox-fav", []),
     [compareIds, setCompare] = persist<string[]>("vox-compare", []),
     [cart, setCart] = persist<Record<string, number>>("vox-cart", {}),
@@ -624,21 +606,84 @@ function App() {
     if (section === activeSection) return "location" as const;
   }
   useEffect(() => {
+    const search = new URLSearchParams(location.search);
+    if (search.get("account") === "1" || search.has("code")) return;
+    if (
+      location.hash &&
+      !location.hash.startsWith("#access_token=") &&
+      !location.hash.startsWith("#error=")
+    ) {
+      const resolved = routeFromLocation(location, inventory);
+      history.replaceState(null, "", href(resolved));
+    }
+  }, [inventory, href]);
+  useEffect(() => {
     function navigate() {
-      setPage(route());
+      setPage(routeFromLocation(location, inventory));
       setOpen(false);
       window.scrollTo(0, 0);
     }
+    function handleInternalClick(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const anchor = (event.target as Element | null)?.closest("a");
+      if (
+        !anchor ||
+        anchor.hasAttribute("download") ||
+        (anchor.target && anchor.target !== "_self")
+      )
+        return;
+      const rawHref = anchor.getAttribute("href");
+      if (!rawHref || rawHref.startsWith("#")) return;
+      const url = new URL(anchor.href, location.href);
+      if (url.origin !== location.origin) return;
+      if (
+        url.pathname.startsWith("/api/") ||
+        url.pathname.startsWith("/admin") ||
+        /\.(?:html|webp|png|jpe?g|svg|xml|txt|css|js)$/i.test(url.pathname)
+      )
+        return;
+      event.preventDefault();
+      if (
+        location.pathname + location.search !== url.pathname + url.search ||
+        location.hash
+      ) {
+        history.pushState(null, "", url.pathname + url.search);
+      }
+      setPage(routeFromLocation(url, inventory));
+      setOpen(false);
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("popstate", navigate);
     window.addEventListener("hashchange", navigate);
-    return () => window.removeEventListener("hashchange", navigate);
-  }, []);
+    document.addEventListener("click", handleInternalClick);
+    return () => {
+      window.removeEventListener("popstate", navigate);
+      window.removeEventListener("hashchange", navigate);
+      document.removeEventListener("click", handleInternalClick);
+    };
+  }, [inventory]);
   useEffect(() => {
     document.title =
-      (currentDetails?.name || current?.name || page.split("?")[0]) +
-      " | Voxen Computers";
+      page === "Home"
+        ? "Voxen Computers | Laptops, desktops & custom PCs"
+        : (currentDetails?.name || current?.name || page.split("?")[0]) +
+          " | Voxen Computers";
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      const cleanPath = href(page).split("?")[0];
+      canonical.setAttribute("href", SITE_ORIGIN + cleanPath);
+    }
     if (current)
       setRecent((old) => [page, ...old.filter((x) => x !== page)].slice(0, 4));
-  }, [page, current?.id, currentDetails?.name]);
+  }, [page, current?.id, currentDetails?.name, href]);
   useEffect(() => {
     if (page.startsWith("Search?")) setQ(page.slice(7));
   }, [page]);
@@ -707,7 +752,7 @@ function App() {
   function card(p: Product) {
     return (
       <article key={p.id}>
-        <a href={"#" + p.id}>
+        <a href={href(p.id)}>
           {galleries[p.id] || p.image ? (
             <div className="productPhoto">
               {galleries[p.id]?.illustrative && !p.image && (
@@ -751,7 +796,7 @@ function App() {
       <section className="shelf" aria-label={group.title}>
         <div className="heading">
           <h2>{group.title}</h2>
-          <a href={"#" + key} aria-label={"View more " + group.title}>
+          <a href={href(key)} aria-label={"View more " + group.title}>
             View more <ArrowRight />
           </a>
         </div>
@@ -792,7 +837,7 @@ function App() {
           >
             {open ? <X /> : <Menu />}
           </button>
-          <a href="#Home" aria-current={currentLink("Home")}>
+          <a href={href("Home")} aria-current={currentLink("Home")}>
             <img className="logo" alt="Voxen Computers" src="/Logo.webp" />
           </a>
           <form
@@ -815,7 +860,7 @@ function App() {
             </button>
           </form>
           <a
-            href="#Compare"
+            href={href("Compare")}
             aria-label="Compare"
             aria-current={currentLink("Compare")}
           >
@@ -824,7 +869,7 @@ function App() {
             {compare.length || ""}
           </a>
           <a
-            href="#Wishlist"
+            href={href("Wishlist")}
             aria-label="Wishlist"
             aria-current={currentLink("Wishlist")}
           >
@@ -833,7 +878,7 @@ function App() {
             {saved.length || ""}
           </a>
           <a
-            href="#Account"
+            href={href("Account")}
             aria-label="My account"
             aria-current={currentLink("Account")}
           >
@@ -841,7 +886,7 @@ function App() {
             <span>Account</span>
           </a>
           <a
-            href="#Cart"
+            href={href("Cart")}
             aria-label={count ? `Cart, ${count} items` : "Cart"}
             aria-current={currentLink("Cart")}
           >
@@ -856,7 +901,7 @@ function App() {
               <a
                 key={section}
                 onClick={() => setOpen(false)}
-                href={"#" + section}
+                href={href(section)}
                 aria-current={currentLink(section)}
               >
                 {Icon && <Icon aria-hidden="true" />}
@@ -883,7 +928,7 @@ function App() {
                   <em>.</em>
                 </h1>
                 <p>{copy}</p>
-                <a className="primary" href={"#" + dest}>
+                <a className="primary" href={href(dest)}>
                   {cta}
                   <ArrowRight />
                 </a>
@@ -915,7 +960,7 @@ function App() {
           <main className="wrap">
             <div className="heading">
               <h2>Shop by category</h2>
-              <a href="#All products">
+              <a href={href("All products")}>
                 View all <ArrowRight />
               </a>
             </div>
@@ -927,7 +972,7 @@ function App() {
                 .map(([name, img]) => (
                   <a
                     key={name}
-                    href={name === "Custom PCs" ? "#Builder" : "#" + name}
+                    href={href(name === "Custom PCs" ? "Builder" : name)}
                   >
                     <img src={"/" + img} alt="" />
                     {name}
@@ -944,7 +989,7 @@ function App() {
                   Pick your processor, graphics card and six more parts. See
                   your total as you build.
                 </p>
-                <a className="primary" href="#Builder">
+                <a className="primary" href={href("Builder")}>
                   Build your own <ArrowRight />
                 </a>
               </div>
@@ -961,7 +1006,7 @@ function App() {
             <h2>Shop laptops by condition</h2>
             <div className="flex flex-wrap gap-3">
               {["New", "Refurbished"].map((kind) => (
-                <a key={kind} className="primary" href={"#" + kind}>
+                <a key={kind} className="primary" href={href(kind)}>
                   {collections[kind].title} <ArrowRight />
                 </a>
               ))}
@@ -984,12 +1029,12 @@ function App() {
               role="navigation"
               aria-label="Breadcrumb"
             >
-              <a href="#Home">Home</a>
+              <a href={href("Home")}>Home</a>
               <ChevronRight aria-hidden="true" />
-              <a href={"#" + current.kind}>{current.kind}</a>
+              <a href={href(current.kind)}>{current.kind}</a>
             </div>
           ) : (
-            <a href="#Home">
+            <a href={href("Home")}>
               Home <ChevronRight />
             </a>
           )}
@@ -1085,7 +1130,7 @@ function App() {
                 <>
                   {basket.map((p) => (
                     <article className="line" key={p.id}>
-                      <a href={"#" + p.id}>
+                      <a href={href(p.id)}>
                         {p.name}
                         <p>{p.specs}</p>
                         <ProductPrice product={p} />
@@ -1123,7 +1168,7 @@ function App() {
                       : "Total by quotation"}
                   </h3>
                   {page === "Cart" ? (
-                    <a className="primary" href="#Checkout">
+                    <a className="primary" href={href("Checkout")}>
                       Continue to enquiry <ArrowRight />
                     </a>
                   ) : (
@@ -1148,7 +1193,7 @@ function App() {
                 To request account deletion or ask how your information is
                 handled, contact Voxen on WhatsApp.
               </p>
-              <a className="primary" href="#Support">
+              <a className="primary" href={href("Support")}>
                 Contact support <ArrowRight />
               </a>
             </section>
@@ -1164,10 +1209,10 @@ function App() {
                 policies.
               </p>
               <p>
-                <a href="#Warranty">Laptop warranty</a> ·{" "}
-                <a href="#Returns">Returns &amp; replacements</a>
+                <a href={href("Warranty")}>Laptop warranty</a> ·{" "}
+                <a href={href("Returns")}>Returns &amp; replacements</a>
               </p>
-              <a className="primary" href="#Support">
+              <a className="primary" href={href("Support")}>
                 Contact support <ArrowRight />
               </a>
             </section>
@@ -1222,7 +1267,7 @@ function StoreFooter() {
             <h2>33+ quality checks</h2>
             <p>Every laptop goes through more than 33 checks before sale.</p>
           </div>
-          <a href="#Returns">
+          <a href={pageHref("Returns")}>
             <RotateCcw aria-hidden="true" />
             <h2>15-day replacement</h2>
             <p>
@@ -1233,7 +1278,7 @@ function StoreFooter() {
               Replacement terms <ArrowRight aria-hidden="true" />
             </span>
           </a>
-          <a href="#Warranty">
+          <a href={pageHref("Warranty")}>
             <ShieldCheck aria-hidden="true" />
             <h2>1-year laptop warranty</h2>
             <p>Every laptop includes a one-year warranty.</p>
@@ -1244,7 +1289,7 @@ function StoreFooter() {
         </div>
         <div className="footer-directory">
           <div className="footer-brand">
-            <a href="#Home">
+            <a href={pageHref("Home")}>
               <img
                 className="logo"
                 src="/Logo.webp"
@@ -1256,17 +1301,17 @@ function StoreFooter() {
           </div>
           <div className="footer-links">
             <h2>Shop</h2>
-            <a href="#Laptops">Laptops</a>
-            <a href="#Refurbished">Refurbished laptops</a>
-            <a href="#Desktops">Desktops</a>
-            <a href="#Workstations">Workstations</a>
-            <a href="#Builder">Build your own PC</a>
+            <a href={pageHref("Laptops")}>Laptops</a>
+            <a href={pageHref("Refurbished")}>Refurbished laptops</a>
+            <a href={pageHref("Desktops")}>Desktops</a>
+            <a href={pageHref("Workstations")}>Workstations</a>
+            <a href={pageHref("Builder")}>Build your own PC</a>
           </div>
           <div className="footer-links">
             <h2>Help & policies</h2>
-            <a href="#Support">Support & FAQs</a>
-            <a href="#Warranty">Laptop warranty</a>
-            <a href="#Returns">Returns & replacements</a>
+            <a href={pageHref("Support")}>Support & FAQs</a>
+            <a href={pageHref("Warranty")}>Laptop warranty</a>
+            <a href={pageHref("Returns")}>Returns & replacements</a>
           </div>
           <div className="footer-links">
             <h2>Connect with Voxen</h2>
@@ -1390,7 +1435,7 @@ function LaptopPolicy({ page }: { page: "Warranty" | "Returns" }) {
           </p>
         </>
       )}
-      <a className="primary" href="#Support">
+      <a className="primary" href={pageHref("Support")}>
         Contact support <ArrowRight />
       </a>
     </section>
@@ -1401,7 +1446,7 @@ function Empty() {
   return (
     <div>
       <p>No items here yet.</p>
-      <a className="primary" href="#All products">
+      <a className="primary" href={pageHref("All products")}>
         Browse products
       </a>
     </div>
@@ -1572,7 +1617,7 @@ function Listing({
         <a
           className="line"
           key={p.id}
-          href={"#Builder?part=" + encodeURIComponent(p.id)}
+          href={pageHref("Builder?part=" + encodeURIComponent(p.id))}
         >
           {p.name} · <ProductPrice product={p} /> · PC Builder <ArrowRight />
         </a>
@@ -1641,5 +1686,9 @@ function Builder({
       <div ref={host} className="builder-host" />
     </>
   );
+}
+const fallbackPath = new URLSearchParams(location.search).get("r");
+if (fallbackPath && fallbackPath.startsWith("/") && !fallbackPath.startsWith("//")) {
+  history.replaceState(null, "", fallbackPath);
 }
 createRoot(document.getElementById("root")!).render(<App />);

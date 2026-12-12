@@ -4,7 +4,7 @@ import type { AccountData } from "./commerce";
 const url = "https://sglbtrxofpefeqlofskj.supabase.co";
 const publishableKey = "sb_publishable_7e_T6asRFbXXo7sPk5TiuA_kxg1NGAx";
 
-export const callbackUrl = () => new URL("?account=1", location.href).href;
+export const callbackUrl = () => new URL("/?account=1", location.origin).href;
 
 let client: Promise<SupabaseClient> | undefined;
 export async function auth() {

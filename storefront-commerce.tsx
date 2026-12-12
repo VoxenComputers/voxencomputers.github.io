@@ -9,6 +9,7 @@ import {
   deleteAccount,
   googleEnabled,
 } from "./storefront-auth";
+import { pageHref } from "./storefront-routes.mjs";
 import "./storefront-commerce.css";
 
 const whatsapp = (message: string) =>
@@ -36,6 +37,7 @@ export function StoreAccount({
     const failed =
       query.has("error") ||
       hash.has("error") ||
+      location.search.includes("signin=error") ||
       location.hash.includes("signin=error");
     if (failed)
       setError(
@@ -69,7 +71,8 @@ export function StoreAccount({
             "error_description",
           ])
             url.searchParams.delete(key);
-          if (!url.hash || hash.has("error")) url.hash = "Account";
+          if (url.pathname === "/" || hash.has("error")) url.pathname = "/account/";
+          url.hash = "";
           history.replaceState(history.state, "", url);
         }
       });
@@ -347,8 +350,8 @@ export function StoreAccount({
             </button>
           </div>
           <p className="account-legal">
-            Read our <a href="#Terms">Terms &amp; Conditions</a> and{" "}
-            <a href="#Privacy">Privacy Policy</a>.
+            Read our <a href={pageHref("Terms")}>Terms &amp; Conditions</a> and{" "}
+            <a href={pageHref("Privacy")}>Privacy Policy</a>.
           </p>
         </form>
       )}
@@ -463,7 +466,7 @@ export function StoreCheckout({
     return (
       <div className="commerce-box">
         <h2>Your cart is empty</h2>
-        <a className="primary" href="#All products">
+        <a className="primary" href={pageHref("All products")}>
           Browse products
         </a>
       </div>
@@ -477,7 +480,7 @@ export function StoreCheckout({
         talk through your order.
       </p>
       {!profile && (
-        <a className="account-link" href="#Account">
+        <a className="account-link" href={pageHref("Account")}>
           Sign in to keep a record of your orders
         </a>
       )}

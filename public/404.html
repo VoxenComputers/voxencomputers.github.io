@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Voxen Computers</title>
+    <script>
+      (function () {
+        var path = location.pathname;
+        if (
+          /^\/(?:product|search|all-products|laptops|desktops|workstations|tablets|new-laptops|refurbished-laptops|gaming-laptops|laptops-under-30000|everyday-laptops|builder|support|warranty|returns|privacy|terms|account|cart|checkout|compare|wishlist)(?:\/|$)/i.test(
+            path,
+          )
+        ) {
+          location.replace(
+            "/?r=" + encodeURIComponent(path + location.search + location.hash),
+          );
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main style="font-family: system-ui, sans-serif; max-width: 640px; margin: 64px auto; padding: 0 20px;">
+      <h1>Page not found</h1>
+      <p>The page you requested could not be found on Voxen Computers.</p>
+      <p>
+        <a href="/">Go to homepage</a> ·
+        <a href="/all-products/">Browse all products</a> ·
+        <a href="/builder/">Custom PC Builder</a>
+      </p>
+    </main>
+  </body>
+</html>

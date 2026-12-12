@@ -2,15 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://voxencomputers.store/builder/" />
     <title>Custom PC builder | Voxen Computers</title>
     <script>
       const part = new URLSearchParams(location.search).get("part");
       location.replace(
-        "./#Builder" + (part ? "?part=" + encodeURIComponent(part) : ""),
+        "./builder/" + (part ? "?part=" + encodeURIComponent(part) : ""),
       );
     </script>
   </head>
   <body>
-    <a href="./#Builder">Custom PC builder</a>
+    <a href="./builder/">Custom PC builder</a>
   </body>
 </html>

@@ -15,7 +15,7 @@
     "vite": "^8.4.2"
   },
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && node build-seo.mjs",
     "dev": "vite",
     "preview": "vite preview",
     "serve": "node --env-file-if-exists=private/supabase.env commerce-server.mjs"
