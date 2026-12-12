@@ -1,0 +1,2157 @@
+{
+  "48b152921b": {
+    "name": "MACBOOK PRO A1990",
+    "specs": {
+      "Brand": "Apple",
+      "Model": "MACBOOK PRO A1990",
+      "Processor": "Intel Core i9-9880H",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "15.4 inches · 2880 × 1800 · Retina",
+      "Graphics": "AMD Radeon Pro 560X",
+      "Ports": "4 × Thunderbolt 3 (USB-C)",
+      "Features": "Touch Bar and Touch ID"
+    }
+  },
+  "e1cc4a1daa": {
+    "name": "Dell OptiPlex 7000 MT",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell OptiPlex 7000 MT",
+      "Processor": "Intel Core i5-12500",
+      "Memory": "16 GB",
+      "Storage": "256 GB M.2 SSD",
+      "Ports": "DisplayPort · USB-A · Gigabit Ethernet",
+      "Form factor": "Mini tower"
+    }
+  },
+  "aaade52a1d": {
+    "name": "Dell OptiPlex 7090 MT",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell OptiPlex 7090 MT",
+      "Processor": "Intel Core i5-10600",
+      "Memory": "16 GB",
+      "Storage": "256 GB M.2 SSD",
+      "Ports": "DisplayPort · USB-A · Gigabit Ethernet",
+      "Form factor": "Mini tower"
+    }
+  },
+  "8aebce8464": {
+    "name": "HP ProDesk 600 G6 SFF",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP ProDesk 600 G6 SFF",
+      "Processor": "Intel Core i5-10500",
+      "Memory": "8 GB",
+      "Storage": "1 TB",
+      "Ports": "DisplayPort · USB-A · Gigabit Ethernet",
+      "Form factor": "Small form factor"
+    }
+  },
+  "e1c9c6160d": {
+    "name": "HP ProDesk 800 G6 SFF",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP ProDesk 800 G6 SFF",
+      "Processor": "Intel Core i5-10500",
+      "Memory": "8 GB",
+      "Storage": "1 TB",
+      "Form factor": "Small form factor"
+    }
+  },
+  "ee2bc2e1ee": {
+    "name": "HP Desktop Pro G2 MT",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP Desktop Pro G2 MT",
+      "Processor": "Intel Core i3-8100",
+      "Memory": "8 GB",
+      "Storage": "750 GB",
+      "Form factor": "Mini tower"
+    }
+  },
+  "d2de892dfe": {
+    "name": "Dell Precision 7820 Tower",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 7820 Tower",
+      "Processor": "Xeon Silver 4214R *2",
+      "Memory": "64 GB",
+      "Storage": "500 GB",
+      "Graphics": "Nvidia Quadro P2200",
+      "Ports": "USB-A · USB-C · Gigabit Ethernet",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "b75a7fabcd": {
+    "name": "Dell Precision 7820 Tower",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 7820 Tower",
+      "Processor": "Xeon Silver 4214R *2",
+      "Memory": "64 GB",
+      "Storage": "2 TB & 1 TB M2",
+      "Graphics": "Nvidia RTX A2000",
+      "Ports": "USB-A · USB-C · Gigabit Ethernet",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "6c3cea10df": {
+    "name": "HP Z4 G4",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP Z4 G4",
+      "Processor": "Xeon W-2235",
+      "Memory": "32 GB DDR4 ECC",
+      "Priced configuration": "512 GB SSD",
+      "Graphics": "NVIDIA Quadro RTX 4000 · 8 GB GDDR6",
+      "Ports": "USB-A · Ethernet · DisplayPort outputs on the RTX 4000",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "eaab1e91bb": {
+    "name": "Dell Precision 5820 Tower",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 5820 Tower",
+      "Processor": "Xeon W-2235",
+      "Memory": "32 GB",
+      "Storage": "4 TB",
+      "Graphics": "Nvidia Quadro K2200",
+      "Ports": "USB-A · USB-C · Gigabit Ethernet",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "1487488601": {
+    "name": "Dell Precision 5820 Tower",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 5820 Tower",
+      "Processor": "Xeon W-2235",
+      "Memory": "32 GB",
+      "Storage": "4 TB",
+      "Graphics": "Nvidia Quadro P2000",
+      "Ports": "USB-A · USB-C · Gigabit Ethernet",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "280b8bf3aa": {
+    "name": "Dell Precision 5820 Tower",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 5820 Tower",
+      "Processor": "Xeon W-2235",
+      "Memory": "32 GB",
+      "Storage": "4 TB & 1 TB",
+      "Graphics": "Nvidia Quadro P2200",
+      "Ports": "USB-A · USB-C · Gigabit Ethernet",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "80a17bd0a3": {
+    "name": "Dell Precision 5820 Tower",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 5820 Tower",
+      "Processor": "Xeon W-2235",
+      "Memory": "32 GB",
+      "Storage": "2 TB",
+      "Graphics": "Nvidia Quadro P2000",
+      "Ports": "USB-A · USB-C · Gigabit Ethernet",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "57f931a4a5": {
+    "name": "Dell Precision 5820 Tower",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 5820 Tower",
+      "Processor": "Xeon W-2235",
+      "Memory": "32 GB",
+      "Storage": "3 TB",
+      "Graphics": "Nvidia Quadro P2200",
+      "Ports": "USB-A · USB-C · Gigabit Ethernet",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "6d342efb7f": {
+    "name": "Dell Precision 5820 Tower",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 5820 Tower",
+      "Processor": "Xeon W-2235",
+      "Memory": "32 GB",
+      "Storage": "4 TB & 3 TB",
+      "Graphics": "Nvidia Quadro P2200",
+      "Ports": "USB-A · USB-C · Gigabit Ethernet",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "6f42d6f3a3": {
+    "name": "Dell Precision 5820 Tower",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 5820 Tower",
+      "Processor": "Xeon W-2235",
+      "Memory": "8 GB",
+      "Storage": "4 TB",
+      "Graphics": "Nvidia Quadro P2000",
+      "Ports": "USB-A · USB-C · Gigabit Ethernet",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "d4babd94df": {
+    "name": "Dell Precision 5820 Tower",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 5820 Tower",
+      "Processor": "Xeon W-2235",
+      "Memory": "64 GB",
+      "Storage": "2 TB",
+      "Ports": "USB-A · USB-C · Gigabit Ethernet",
+      "Form factor": "Tower workstation"
+    }
+  },
+  "313618f011": {
+    "name": "Dell OptiPlex 7010 MT",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell OptiPlex 7010 MT",
+      "Processor": "Intel Core i5-13500",
+      "Memory": "16 GB",
+      "Storage": "256 GB M.2 SSD",
+      "Ports": "HDMI · DisplayPort · USB-A · Gigabit Ethernet",
+      "Form factor": "Mini tower"
+    }
+  },
+  "e0b3732c13": {
+    "name": "HP EliteDesk 805 G6 SFF",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP EliteDesk 805 G6 SFF",
+      "Processor": "AMD Ryzen 3 PRO 4350G",
+      "Memory": "8 GB",
+      "Storage": "1 TB",
+      "Ports": "DisplayPort · USB-A · Gigabit Ethernet",
+      "Form factor": "Small form factor"
+    }
+  },
+  "01b374898c": {
+    "name": "Dell Precision 3560",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 3560",
+      "Processor": "Intel Core i5-1135G7",
+      "Memory": "8 GB DDR4",
+      "Storage": "512 GB M.2 SSD",
+      "Display": "15.6 inches · Full HD · IPS",
+      "Graphics": "Integrated Intel Iris Xe Graphics / Intel UHD Graphics",
+      "Operating system": "Windows 11",
+      "Keyboard": "Premium spill-resistant full-size keyboard with numeric keypad",
+      "Ports": "2x Thunderbolt 4 Type-C (Power Delivery and DisplayPort), 2x USB 3.2 Gen 1 (1 with PowerShare), 1x HDMI 2.0, RJ-45 Gigabit Ethernet, MicroSD Card Reader, Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.1",
+      "Weight": "1.59 kg"
+    }
+  },
+  "118fd2b121": {
+    "name": "Dell Precision 3561",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 3561",
+      "Processor": "Intel Core i9-11950H",
+      "Memory": "32 GB DDR4",
+      "Storage": "512 GB M.2 SSD",
+      "Display": "15.6 inches · 1920 × 1080 · IPS",
+      "Graphics": "NVIDIA T600 · 4 GB GDDR6",
+      "Keyboard": "Premium spill-resistant full-size keyboard with numeric keypad",
+      "Ports": "Thunderbolt 4 · USB-A · HDMI · Ethernet · microSD reader",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.2",
+      "Weight": "1.79 kg"
+    }
+  },
+  "83b859c7ad": {
+    "name": "Dell Latitude 5511",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Latitude 5511",
+      "Processor": "Intel Core i7-10850H",
+      "Memory": "8 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · Full HD · IPS",
+      "Graphics": "Integrated Intel UHD Graphics for 10th Gen Intel Processors",
+      "Keyboard": "Premium spill-resistant full-size keyboard with numeric keypad",
+      "Ports": "1x USB Type-C 3.2 Gen 2 (Power Delivery & DisplayPort), 3x USB 3.2 Gen 1 (1 with PowerShare), 1x HDMI 2.0, Flip-down RJ-45 Gigabit Ethernet, MicroSD Card Reader, Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.1",
+      "Weight": "1.89 kg"
+    }
+  },
+  "4eb6e59f7a": {
+    "name": "Dell Latitude 5411",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Latitude 5411",
+      "Processor": "Intel Core i5-10400H",
+      "Memory": "8 GB DDR4",
+      "Priced configuration": "256 GB SSD",
+      "Display": "14 inches",
+      "Graphics": "Intel UHD Graphics",
+      "Keyboard": "Premium spill-resistant keyboard (Optional backlit)",
+      "Ports": "1x USB Type-C 3.2 Gen 2 (Power Delivery & DisplayPort), 3x USB 3.2 Gen 1 (1 with PowerShare), 1x HDMI 2.0, Flip-down RJ-45 Gigabit Ethernet, MicroSD Card Reader, Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.1",
+      "Weight": "1.54 kg"
+    }
+  },
+  "b6264f82df": {
+    "name": "Dell Latitude 5310",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Latitude 5310",
+      "Processor": "Intel Core i5-10310U",
+      "Memory": "8 GB DDR4",
+      "Priced configuration": "256 GB SSD",
+      "Display": "13.3 inches",
+      "Graphics": "Intel UHD Graphics",
+      "Keyboard": "Premium spill-resistant keyboard (Optional backlit)",
+      "Ports": "1x USB Type-C 3.2 Gen 2 (Power Delivery & DisplayPort), 2x USB 3.2 Gen 1 (1 with PowerShare), 1x HDMI 1.4b, Flip-down RJ-45 Gigabit Ethernet, MicroSD Card Reader, Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.1",
+      "Weight": "1.22 kg"
+    }
+  },
+  "b902ddc70e": {
+    "name": "Dell Latitude 5310",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Latitude 5310",
+      "Processor": "Intel Core i5-10310U",
+      "Memory": "8 GB DDR4",
+      "Storage": "256 GB SSD",
+      "Display": "13.3 inches",
+      "Graphics": "Intel UHD Graphics",
+      "Operating system": "Windows 11",
+      "Keyboard": "Premium spill-resistant keyboard (Optional backlit)",
+      "Ports": "1x USB Type-C 3.2 Gen 2 (Power Delivery & DisplayPort), 2x USB 3.2 Gen 1 (1 with PowerShare), 1x HDMI 1.4b, Flip-down RJ-45 Gigabit Ethernet, MicroSD Card Reader, Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.1",
+      "Weight": "1.22 kg"
+    }
+  },
+  "99dc290ebd": {
+    "name": "Dell Latitude 5410",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Latitude 5410",
+      "Processor": "Intel Core i5-10310U",
+      "Memory": "8 GB DDR4",
+      "Priced configuration": "256 GB SSD",
+      "Display": "14 inches · Full HD · IPS",
+      "Graphics": "Integrated Intel UHD Graphics 620",
+      "Keyboard": "Premium spill-resistant keyboard (Optional backlit)",
+      "Ports": "1x USB Type-C 3.2 Gen 2 (Power Delivery & DisplayPort), 3x USB 3.2 Gen 1 (1 with PowerShare), 1x HDMI 1.4b, Flip-down RJ-45 Gigabit Ethernet, MicroSD Card Reader, Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.1",
+      "Weight": "1.47 kg"
+    }
+  },
+  "88e55efd1e": {
+    "name": "Dell Latitude 5410",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Latitude 5410",
+      "Processor": "Intel Core i5-10310U",
+      "Memory": "8 GB DDR4",
+      "Storage": "256 GB SSD",
+      "Display": "14 inches · Full HD · IPS",
+      "Graphics": "Integrated Intel UHD Graphics 620",
+      "Operating system": "Windows 11",
+      "Keyboard": "Premium spill-resistant keyboard (Optional backlit)",
+      "Ports": "1x USB Type-C 3.2 Gen 2 (Power Delivery & DisplayPort), 3x USB 3.2 Gen 1 (1 with PowerShare), 1x HDMI 1.4b, Flip-down RJ-45 Gigabit Ethernet, MicroSD Card Reader, Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.1",
+      "Weight": "1.47 kg"
+    }
+  },
+  "d64e2d5da0": {
+    "name": "Dell Latitude 52902IN1",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Latitude 52902IN1",
+      "Processor": "Intel Core i7 8th Gen",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "FHD · Touchscreen"
+    }
+  },
+  "5a890a7205": {
+    "name": "Latitude 7320",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Latitude 7320",
+      "Processor": "Intel Core i7 11th Gen",
+      "Memory": "16 GB LPDDR4X",
+      "Storage": "512 GB ssd",
+      "Display": "13.3 inches · FHD · IPS · Touchscreen",
+      "Graphics": "Integrated Intel Iris Xe Graphics",
+      "Operating system": "Windows 11",
+      "Keyboard": "Premium spill-resistant keyboard (Optional backlit)",
+      "Ports": "2x Thunderbolt 4 with USB4 Type-C (Power Delivery & DisplayPort), 1x USB 3.2 Gen 1 (Always On), 1x HDMI 2.0, MicroSD Card Reader, Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.1",
+      "Weight": "1.12 kg"
+    }
+  },
+  "58a1297141": {
+    "name": "DELL 7320",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "DELL 7320",
+      "Processor": "Intel Core i7 11th Gen",
+      "Memory": "16 GB LPDDR4X",
+      "Storage": "512 GB SSD",
+      "Display": "13.3 inches · FHD · IPS · Touchscreen",
+      "Graphics": "Integrated Intel Iris Xe Graphics",
+      "Operating system": "Windows 11",
+      "Keyboard": "Premium spill-resistant keyboard (Optional backlit)",
+      "Ports": "2x Thunderbolt 4 with USB4 Type-C (Power Delivery & DisplayPort), 1x USB 3.2 Gen 1 (Always On), 1x HDMI 2.0, MicroSD Card Reader, Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.1",
+      "Weight": "1.12 kg"
+    }
+  },
+  "2464290c41": {
+    "name": "Dell Latitude 5310",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Latitude 5310",
+      "Processor": "Intel Core i5-10310U",
+      "Memory": "8 GB DDR4",
+      "Storage": "256 GB SSD",
+      "Display": "13.3 inches",
+      "Graphics": "Intel UHD Graphics",
+      "Keyboard": "Premium spill-resistant keyboard (Optional backlit)",
+      "Ports": "1x USB Type-C 3.2 Gen 2 (Power Delivery & DisplayPort), 2x USB 3.2 Gen 1 (1 with PowerShare), 1x HDMI 1.4b, Flip-down RJ-45 Gigabit Ethernet, MicroSD Card Reader, Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.1",
+      "Weight": "1.22 kg"
+    }
+  },
+  "b12036d565": {
+    "name": "Lenovo ThinkPad X13 Gen 1",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "Lenovo ThinkPad X13 Gen 1",
+      "Processor": "Intel Core i5-10210U",
+      "Memory": "8 GB DDR4",
+      "Storage": "256 GB SSD",
+      "Display": "13.3 inches · Full HD · IPS",
+      "Graphics": "Integrated Intel UHD Graphics",
+      "Keyboard": "6-row Spill-resistant Backlit Keyboard with TrackPoint and Multi-touch Touchpad",
+      "Ports": "1x Thunderbolt 3 / USB-C 3.2 Gen 2 (Supports Power Delivery & DisplayPort), 1x USB-C 3.2 Gen 1, 2x USB 3.2 Gen 1 Type-A (1x Always On), 1x HDMI 1.4b, 1x MicroSD Card Reader, 1x 3.5mm Combo Audio Jack",
+      "Wireless": "Intel Wi-Fi 6 AX201 (802.11ax) 2*2 + Bluetooth 5.1",
+      "Weight": "1.22 kg"
+    }
+  },
+  "35a18850b2": {
+    "name": "Lenovo ThinkPad X13 Gen 1",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "Lenovo ThinkPad X13 Gen 1",
+      "Processor": "Intel Core i7-10510U",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "13.3 inches · Full HD · IPS",
+      "Graphics": "Integrated Intel UHD Graphics",
+      "Webcam": "720p HD Camera with ThinkShutter privacy sliding block"
+    }
+  },
+  "13c03cbe9a": {
+    "name": "Lenovo ThinkPad X13 Gen 1",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "Lenovo ThinkPad X13 Gen 1",
+      "Processor": "Intel Core i7-10510U",
+      "Memory": "16 GB DDR4",
+      "Priced configuration": "512 GB SSD",
+      "Display": "13.3 inches · Full HD · IPS",
+      "Graphics": "Integrated Intel UHD Graphics",
+      "Webcam": "720p HD Camera with ThinkShutter privacy sliding block"
+    }
+  },
+  "8f654bf655": {
+    "name": "Lenovo ThinkPad X13 Gen 1",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "Lenovo ThinkPad X13 Gen 1",
+      "Processor": "Intel Core i7-10510U",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "13.3 inches · Full HD · IPS",
+      "Graphics": "Integrated Intel UHD Graphics",
+      "Webcam": "720p HD Camera with ThinkShutter privacy sliding block"
+    }
+  },
+  "75cba60753": {
+    "name": "Lenovo P53",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "Lenovo P53",
+      "Processor": "Intel Core i7 9th Gen",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · Full HD",
+      "Graphics": "NVIDIA Quadro Professional Graphics / Intel UHD",
+      "Keyboard": "Precision Backlit Keyboard with Number Pad",
+      "Ports": "2x USB-C (Thunderbolt 3), 2x USB 3.1, 1x HDMI 2.0"
+    }
+  },
+  "dfe4643cdb": {
+    "name": "HP EliteBook 840 G7",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP EliteBook 840 G7",
+      "Processor": "Intel Core i5 10th Gen Gen",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "14 inches · FHD"
+    }
+  },
+  "5b55cc8a31": {
+    "name": "HP EliteBook 1040 G8",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP EliteBook 1040 G8",
+      "Processor": "Intel Core i7 11th Gen",
+      "Memory": "16 GB LPDDR4X",
+      "Storage": "512 GB SSD",
+      "Display": "14 inches · FHD · Touchscreen",
+      "Graphics": "Intel Iris Xe Graphics",
+      "Operating system": "Windows 11",
+      "Keyboard": "Backlit, Spill-resistant Premium Keyboard",
+      "Ports": "2x Thunderbolt 4 (USB4), 2x USB-A 3.1, 1x HDMI 2.0",
+      "Weight": "1.32 kg"
+    }
+  },
+  "3980ec8b55": {
+    "name": "HP Probook 440 G7",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP Probook 440 G7",
+      "Processor": "Intel Core i7-10510U",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB NVMe SSD",
+      "Display": "14 inches",
+      "Graphics": "Intel UHD Graphics",
+      "Operating system": "Windows 11",
+      "Keyboard": "Premium spill-resistant keyboard",
+      "Ports": "1x USB 3.1 Type-C Gen 1 (Power Delivery, DisplayPort), 2x USB 3.1 Gen 1, 1x USB 2.0 (Powered), 1x HDMI 1.4b, RJ-45 Ethernet, SD Card Reader, Headphone/Microphone Combo",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.0",
+      "Weight": "1.6 kg"
+    }
+  },
+  "50ca1d3718": {
+    "name": "HP ELITEBOOK 840-G7",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP ELITEBOOK 840-G7",
+      "Processor": "Intel Core i5 10th Gen",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "14 inches · FHD",
+      "Operating system": "Windows 11"
+    }
+  },
+  "d0ce1f0379": {
+    "name": "HP ELITEBOOK 850-G3",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP ELITEBOOK 850-G3",
+      "Processor": "Intel Core i7 6th Gen",
+      "Memory": "8 GB DDR4",
+      "Storage": "256 GB SSD",
+      "Display": "15.6 inches · Touchscreen",
+      "Graphics": "Integrated Intel HD Graphics 520",
+      "Operating system": "Windows 10",
+      "Keyboard": "Spill-resistant Backlit Keyboard",
+      "Ports": "2x USB 3.0, 1x USB Type-C, 1x DisplayPort, 1x VGA, 1x RJ-45, 1x Headphone/Microphone Combo",
+      "Wireless": "Wi-Fi (802.11a/b/g/n/ac) + Bluetooth 4.2",
+      "Weight": "2.06 kg"
+    }
+  },
+  "a8523383a0": {
+    "name": "HP EliteBook x360 1040 G8",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP EliteBook x360 1040 G8",
+      "Processor": "Intel Core i7 11th Gen",
+      "Memory": "16 GB LPDDR4X",
+      "Storage": "512 GB SSD",
+      "Display": "14 inches · FHD · Touchscreen",
+      "Graphics": "Intel Iris Xe Graphics",
+      "Operating system": "Windows 11",
+      "Keyboard": "Backlit, Spill-resistant Premium Keyboard",
+      "Ports": "2x Thunderbolt 4 (USB4), 2x USB-A 3.1, 1x HDMI 2.0",
+      "Weight": "1.32 kg",
+      "Features": "2-in-1 design"
+    }
+  },
+  "f3945d0267": {
+    "name": "Acer Aspire 15",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "Aspire AS15-42",
+      "Processor": "AMD Ryzen 5 Hexa Core 7430U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "0c518428cb": {
+    "name": "Acer Aspire 3",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "Aspire AS15 - 42",
+      "Part number": "UN.35MSI.00D",
+      "Processor": "AMD Ryzen 7 Octa Core 7730U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · Full HD · IPS",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Silver",
+      "Keyboard": "Backlit keyboard",
+      "Webcam": "Video conferencing, FHD camera, Compatible with Windows, 1920 x 1080 resolution, 1080p HD video, Wi-Fi 6 Wireless LAN (Band: 2.4 GHz, 5 GHz, and 6 GHz), Supports Bluetooth 5.1 and above, 55 Wh Li-ion battery",
+      "Weight": "1.79KG"
+    }
+  },
+  "3e3c94e89a": {
+    "name": "Acer Aspire 3",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "A315-33",
+      "Processor": "Celeron Dual Core N3060",
+      "Memory": "2 GB DDR3L",
+      "Storage": "500 GB HDD",
+      "Display": "15.6 inches",
+      "Graphics": "Integrated Intel HD Graphics 400",
+      "Operating system": "Windows 10 Home",
+      "Keyboard": "Full-size keyboard with integrated Numeric Keypad and precision touchpad",
+      "Webcam": "Integrated webcam with microphone",
+      "Ports": "1x USB 3.0, 2x USB 2.0, 1x HDMI out, 1x RJ-45 (Ethernet), SD Card Reader, Audio Combo Jack",
+      "Wireless": "802.11ac Wi-Fi + Bluetooth 4.0"
+    }
+  },
+  "70e25c2ad5": {
+    "name": "Acer Aspire 3",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "A324-53",
+      "Processor": "Intel Core i3 13th Gen 1305U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "8a341c0ffd": {
+    "name": "Acer NITRO LITE 16",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "NL16-71G",
+      "Processor": "Intel Core i7 13th Gen 13620H",
+      "Memory": "16 GB DDR5",
+      "Storage": "512 GB SSD",
+      "Display": "16 inches · 1920 × 1200 · 165 Hz",
+      "Graphics": "NVIDIA GeForce RTX 4050 · 6 GB GDDR6",
+      "Operating system": "Windows 11 Home",
+      "Colour": "White",
+      "Keyboard": "Backlit keyboard",
+      "Weight": "1.95 kg"
+    }
+  },
+  "6781a68a86": {
+    "name": "Acer Swift Neo",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "SFN14-54H",
+      "Processor": "Core Ultra 5 115U",
+      "Memory": "16 GB LPDDR5",
+      "Storage": "512 GB SSD",
+      "Display": "14.0 inches · WUXGA · IPS",
+      "Graphics": "Intel Integrated Arc Graphics",
+      "Operating system": "Windows 11 Home",
+      "Keyboard": "Full-Size FineTip Backlit Keyboard with dedicated Copilot Key",
+      "Webcam": "Full HD 1080p Web Camera with Temporal Noise Reduction",
+      "Ports": "2x Full-Function USB Type-C ports, 1x USB 3.2 Type-A port, 1x HDMI 2.0 out, 3.5mm Headphone/Microphone Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.2",
+      "Features": "Office 2024 · Microsoft 365 Basic"
+    }
+  },
+  "f6ce1fa3fe": {
+    "name": "Alienware m15R3",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "m15R3",
+      "Processor": "Intel Core i7 10th Gen 10750H",
+      "Memory": "16 GB",
+      "Storage": "1 TB",
+      "Graphics": "NVIDIA GeForce GTX 1660 Ti · 6 GB VRAM",
+      "Operating system": "Windows 10 Home"
+    }
+  },
+  "cb9ab6da3c": {
+    "name": "Alienware m15R3",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "m15R3",
+      "Processor": "Intel Core i9 10th Gen 10980HK",
+      "Memory": "32 GB",
+      "Storage": "1 TB SSD",
+      "Graphics": "NVIDIA GeForce RTX 2080 · 8 GB VRAM",
+      "Operating system": "Windows 10 Home"
+    }
+  },
+  "27a44584a5": {
+    "name": "Apple MacBook Air",
+    "specs": {
+      "Brand": "Apple",
+      "Model": "MQD32HN/A",
+      "Processor": "Intel Core i5 5th Gen",
+      "Memory": "8 GB",
+      "Storage": "128 GB SSD",
+      "Operating system": "macOS Sierra"
+    }
+  },
+  "ec0e68d791": {
+    "name": "Apple MacBook AIR M2",
+    "specs": {
+      "Brand": "Apple",
+      "Model": "MLY33HN/A",
+      "Processor": "Apple M2",
+      "Memory": "8 GB",
+      "Storage": "256 GB SSD",
+      "Operating system": "macOS Monterey"
+    }
+  },
+  "02f9a59b26": {
+    "name": "ASUS TUF Gaming A15",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "FA506NCG-HN199W",
+      "Processor": "AMD Ryzen 7 Hexa Core 7445HS",
+      "Memory": "16 GB DDR5",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · FHD · 144 Hz",
+      "Graphics": "NVIDIA GeForce RTX 3050 · 4 GB VRAM",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Graphite Black",
+      "Weight": "2.3 Kg"
+    }
+  },
+  "0bf822a453": {
+    "name": "ASUS Expertbook P1",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "P1403CVA-S60940WS",
+      "Processor": "Intel Core i7 13th Gen 13620H",
+      "Memory": "32 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "2d46e3db73": {
+    "name": "ASUS Expertbook P1",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "P1503CVA-S71074WS",
+      "Processor": "Intel Core i3 13th Gen 1315U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "a94a67140d": {
+    "name": "ASUS ExpertBook P1",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "ExpertBook P1 P1440FA",
+      "Processor": "Intel Core i5 10th Gen 10210U",
+      "Memory": "4 GB",
+      "Storage": "1 TB HDD",
+      "Operating system": "Windows 10 Pro"
+    }
+  },
+  "a9ba782ca8": {
+    "name": "ASUS Vivobook 15",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "X1504VA-NJ540WS | X1504VA-NJ546WS",
+      "Processor": "Intel Core i5 13th Gen 1335U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home",
+      "Keyboard": "Backlit keyboard",
+      "Features": "Office 2024 · Microsoft 365 Basic"
+    }
+  },
+  "00da8fd317": {
+    "name": "ASUS Vivobook 15",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "X1504VA-NJ546WS",
+      "Processor": "Intel Core i5 13th Gen 1335U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home",
+      "Keyboard": "Backlit keyboard",
+      "Features": "Office 2024 · Microsoft 365 Basic"
+    }
+  },
+  "add038a51f": {
+    "name": "ASUS Vivobook 16X (2025) for Creator",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "K3605VC-RP413WS",
+      "Processor": "Intel Core i5 13th Gen 13420H",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "144 Hz",
+      "Graphics": "NVIDIA GeForce RTX 3050 · 4 GB VRAM",
+      "Operating system": "Windows 11 Home",
+      "Features": "Office 2024 · Microsoft 365 Basic"
+    }
+  },
+  "8e37862713": {
+    "name": "ASUS Vivobook Go 15",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "E1504FA-NJ130WS | E1504FA-BQ2322WS",
+      "Part number": "90NB0ZR2-M02L70",
+      "Processor": "AMD Ryzen 3 Quad Core 7320U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · FHD · 60 Hz",
+      "Graphics": "Intergrated AMD Radeon Graphics",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Black | MSO 24",
+      "Weight": "1.63 Kg"
+    }
+  },
+  "b3ce3f262e": {
+    "name": "ASUS Vivobook Go 15",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "E1504FA-NJ131WS | E1504FA-BQ2321WS",
+      "Processor": "AMD Ryzen 3 Quad Core 7320U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "ff06022720": {
+    "name": "ASUS Vivobook Go 15",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "E1504FA-NJ5542WS | E1504FA-NJ1505WS",
+      "Processor": "AMD Ryzen 5 Quad Core 7520U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "2f59075ddf": {
+    "name": "ASUS Vivobook S14",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "S3407QA-KP020WS",
+      "Processor": "Snapdragon X",
+      "Memory": "16 GB LPDDR5X",
+      "Storage": "512 GB SSD",
+      "Display": "60 Hz",
+      "Graphics": "Integrated Qualcomm Adreno Graphics",
+      "Operating system": "Windows 11 Home",
+      "Keyboard": "Backlit keyboard",
+      "Webcam": "FHD Camera with IR facial recognition and mechanical shield",
+      "Features": "Office 2024 · Microsoft 365 Basic"
+    }
+  },
+  "ee7944cd02": {
+    "name": "ASUS Vivobook S16 OLED",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "S3607QA-SH075WS",
+      "Processor": "Snapdragon X",
+      "Memory": "16 GB LPDDR5X",
+      "Storage": "512 GB SSD",
+      "Display": "FHD · OLED · 60 Hz",
+      "Graphics": "Integrated Qualcomm Adreno Graphics",
+      "Operating system": "Windows 11 Home",
+      "Keyboard": "Backlit keyboard",
+      "Webcam": "1080p FHD Camera with IR facial recognition and mechanical shield",
+      "Features": "Metal chassis"
+    }
+  },
+  "44f3877b0b": {
+    "name": "ASUS Zenbook Duo OLED AI PC",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "UX8406MA-QL551WS Dual Screen",
+      "Processor": "Core Ultra 5 125H",
+      "Memory": "16 GB",
+      "Storage": "1 TB SSD",
+      "Display": "Dual 14-inch OLED touchscreens · 1920 × 1200 each",
+      "Graphics": "Intel Arc Graphics",
+      "Operating system": "Windows 11 Home",
+      "Features": "Dual displays · Metal chassis"
+    }
+  },
+  "21c03f4dbc": {
+    "name": "DELL 14 Plus",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "DB14250",
+      "Part number": "G60J6",
+      "Processor": "Core Ultra 5 226V",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "14 inches · WVA",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Silver/Black",
+      "Features": "Office 2024"
+    }
+  },
+  "135208dcdb": {
+    "name": "DELL 15",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "3520",
+      "Processor": "Intel Core i3 12th Gen 1215U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "a8a1a7807c": {
+    "name": "DELL 15",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "3530",
+      "Processor": "Intel Core i3 13th Gen 1305U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "c3d8c72b62": {
+    "name": "DELL 15",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "3535 / 15DC15255",
+      "Processor": "AMD Ryzen 5 Hexa Core 7530U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · FHD · WVA · 120 Hz",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Silver",
+      "Keyboard": "Standard Keyboard, Warranty- 1 Year Onsite Hardware Service",
+      "Weight": "1.67kg",
+      "Features": "Office 2024"
+    }
+  },
+  "86ee4f948e": {
+    "name": "DELL 15",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "3530",
+      "Processor": "Intel Core i3 13th Gen 1305U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home",
+      "Features": "Office 2024"
+    }
+  },
+  "82995b80d5": {
+    "name": "DELL 15",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Vostro 3530 RPL",
+      "Part number": "Inspiron 3530",
+      "Processor": "Intel Core i5-1334U",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · FHD · WVA · 120 Hz",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Titan Grey",
+      "Ports": "1 USB 3.2 Gen 1 Type-A port + 1 USB 3.2 Gen 1 Type-C data only, 1 USB 2.0 port, 1 headset jack, 1 HDMI 1.4 port*, 1 M.2 2230/2280 slot for solid-state drive, 1 SD 3.0 card slot",
+      "Weight": "1.66kg",
+      "Features": "Office 2024"
+    }
+  },
+  "d22584ac69": {
+    "name": "DELL G7",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "INS 7500 / G7 7500",
+      "Processor": "Intel Core i9 10th Gen 10885H",
+      "Memory": "16 GB",
+      "Storage": "1 TB SSD",
+      "Display": "300 Hz",
+      "Graphics": "NVIDIA GeForce RTX 2070 · 8 GB VRAM",
+      "Operating system": "Windows 10 Home"
+    }
+  },
+  "7ba195c564": {
+    "name": "DELL 15",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "3520",
+      "Part number": "New Inspiron 15",
+      "Processor": "Intel Core i3-1215U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · FHD",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Silver",
+      "Ports": "2 USB 3.2 Gen 1 ports, 1 USB 2.0 port, 1 Headset jack, 1 HDMI 1.4 port*, 1 M.2 2230/2280 slot for solid-state drive, 1 SD 3.0 card slot",
+      "Weight": "1.65kg"
+    }
+  },
+  "9bf35d18a4": {
+    "name": "DELL Inspiron 15",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "DC15250",
+      "Processor": "Core 3 100U",
+      "Memory": "8 GB DDR5",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · Full HD",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Black"
+    }
+  },
+  "3fef05e5db": {
+    "name": "DELL Inspiron 15",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "15 DC15250",
+      "Part number": "Inspiron 3530",
+      "Processor": "Intel Core i5 13th Gen 1334U",
+      "Memory": "16 GB",
+      "Storage": "1 TB SSD",
+      "Display": "15.6 inches · FHD",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Silver",
+      "Weight": "1.62kg",
+      "Features": "Office 2024"
+    }
+  },
+  "43b5985f92": {
+    "name": "DELL Inspiron 3520",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "New Inspiron 15",
+      "Processor": "Intel Core i3 12th Gen 1215U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "d10f6ccc0e": {
+    "name": "DELL Inspiron",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Inspiron 5430",
+      "Processor": "Intel Core i5 13th Gen 1335U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "6342522d05": {
+    "name": "DELL Inspiron 15",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "DC15250",
+      "Processor": "Core 3 14th Gen 100U",
+      "Memory": "8 GB DDR5",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · Full HD",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Black"
+    }
+  },
+  "81eaf798bf": {
+    "name": "DELL Inspiron 15",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "DC15250",
+      "Processor": "Core 3 14th Gen",
+      "Memory": "8 GB DDR5",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · Full HD",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Black"
+    }
+  },
+  "8b3d81ac41": {
+    "name": "DELL Inspiron",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Inspiron 3530",
+      "Processor": "Intel Core i3 13th Gen 1305U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home",
+      "Features": "Office 2024"
+    }
+  },
+  "0dd23d398e": {
+    "name": "DELL XPS",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "9350",
+      "Processor": "Core Ultra 7 258V",
+      "Memory": "32 GB LPDDR5X",
+      "Storage": "1 TB SSD",
+      "Display": "13.4 inches · OLED · 60 Hz · Touchscreen",
+      "Graphics": "Intel Arc Graphics",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Platinum",
+      "Ports": "2x Thunderbolt4 (USB Type-C) with DisplayPort 2.1 and Power Delivery & Wi-fi & Bluetooth: Intel Killer Wi-Fi 7 1750i (BE201) 2x2 + Bluetooth 5.4 Wireless Card",
+      "Weight": "1.18Kg"
+    }
+  },
+  "acf7414596": {
+    "name": "HP 15s-fq5330TU|15-fd0111TU",
+    "specs": {
+      "Brand": "HP",
+      "Model": "15s-fq5330TU|15-fd0111TU",
+      "Processor": "Intel Core i5 12th Gen 1235U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "9de4197382": {
+    "name": "HP Laptop",
+    "specs": {
+      "Brand": "HP",
+      "Model": "15-fd0129TU / 15-fd0568TU",
+      "Processor": "Intel Core i3 13th Gen 1315U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "4e9f1d2935": {
+    "name": "HP 15-fd0574TU / 15 - fd0668TU",
+    "specs": {
+      "Brand": "HP",
+      "Model": "15-fd0574TU / 15 - fd0668TU",
+      "Processor": "Intel Core i3 13th Gen 1315U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home",
+      "Features": "Office 2024"
+    }
+  },
+  "c33aef8624": {
+    "name": "HP Victus",
+    "specs": {
+      "Brand": "HP",
+      "Model": "15-fb3122AX",
+      "Processor": "AMD Ryzen 7 Hexa Core 7445HS",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "FHD · 144 Hz",
+      "Graphics": "NVIDIA GeForce RTX 2050 · 4 GB VRAM",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Performance blue, chrome logo",
+      "Weight": "2.29kg"
+    }
+  },
+  "19a52fdb08": {
+    "name": "HP Victus",
+    "specs": {
+      "Brand": "HP",
+      "Model": "fa2703TX",
+      "Part number": "B7GP6PA",
+      "Processor": "Intel Core i5 13th Gen 13420H",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "FHD · IPS · 144 Hz",
+      "Graphics": "NVIDIA GeForce RTX 2050 · 4 GB VRAM",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Mica Silver",
+      "Weight": "2.3kg"
+    }
+  },
+  "ee9613d5aa": {
+    "name": "HP Victus",
+    "specs": {
+      "Brand": "HP",
+      "Model": "15-fa2382TX",
+      "Part number": "C96J5PA",
+      "Processor": "Intel Core i5 14th Gen 14450HX",
+      "Memory": "24 GB DDR5",
+      "Storage": "512 GB SSD",
+      "Display": "FHD · 144 Hz",
+      "Graphics": "NVIDIA GeForce RTX 4050 · 6 GB VRAM",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Mica Silver",
+      "Weight": "2.29kg"
+    }
+  },
+  "36055f2cf6": {
+    "name": "Lenovo IdeaPad Pro 5",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "14IMH9",
+      "Processor": "Core Ultra 9 185H",
+      "Memory": "32 GB",
+      "Storage": "1 TB SSD",
+      "Display": "2.8K · OLED",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "6afd71b971": {
+    "name": "Lenovo IdeaPad Slim 3",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "15IAH8",
+      "Processor": "Intel Core i5 12th Gen 12450H",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "5096f5dbe0": {
+    "name": "Lenovo IdeaPad Slim 1",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "15ACL6 | 15ALC7 2",
+      "Processor": "AMD Ryzen 5 Hexa Core 5500U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "0d61bd01e0": {
+    "name": "Lenovo IdeaPad Slim 3",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "15Q8X10",
+      "Processor": "Snapdragon X",
+      "Memory": "16 GB LPDDR5X",
+      "Storage": "512 GB SSD",
+      "Display": "WUXGA · IPS · 60 Hz",
+      "Graphics": "Integrated Qualcomm Adreno Graphics",
+      "Operating system": "Windows 11 Home",
+      "Webcam": "FHD Camera with array microphone and mechanical shield"
+    }
+  },
+  "9981a1a0ce": {
+    "name": "Lenovo IdeaPad Slim 3",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "15Q8X10",
+      "Processor": "Snapdragon X",
+      "Memory": "16 GB LPDDR5X",
+      "Storage": "512 GB SSD",
+      "Display": "WUXGA · 60 Hz",
+      "Graphics": "Integrated Qualcomm Adreno Graphics",
+      "Operating system": "Windows 11 Home",
+      "Webcam": "FHD Camera with array microphone and mechanical shield"
+    }
+  },
+  "b013962249": {
+    "name": "Lenovo IdeaPad Slim 5",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "14Q8X9",
+      "Processor": "Snapdragon X Plus",
+      "Memory": "16 GB",
+      "Storage": "1 TB SSD",
+      "Operating system": "Windows 11 Home",
+      "Features": "Metal chassis"
+    }
+  },
+  "46bcab0e06": {
+    "name": "Lenovo Legion 7i",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "81YU0029IN",
+      "Processor": "Intel Core i7 10th Gen 10875H",
+      "Memory": "16 GB",
+      "Storage": "1 TB SSD",
+      "Graphics": "NVIDIA GeForce RTX 2080 · 8 GB VRAM",
+      "Operating system": "Windows 10 Home"
+    }
+  },
+  "d2394abccd": {
+    "name": "Lenovo LOQ Essential",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "15IAX9E",
+      "Processor": "Intel Core i5 12th Gen 12450HX",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · 1920 × 1080 · 144 Hz",
+      "Graphics": "NVIDIA GeForce RTX 3050A · 4 GB VRAM",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "ea8719d1db": {
+    "name": "Lenovo LOQ Essential",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "LOQ 15IAX9E",
+      "Processor": "Intel Core i7 12650HX",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Graphics": "NVIDIA GeForce RTX 4050 · 6 GB VRAM",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "0b216cc7d7": {
+    "name": "Lenovo LOQ",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "15IRX9",
+      "Processor": "Intel Core i5 13th Gen 13450HX",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Graphics": "NVIDIA GeForce RTX 4050 · 6 GB VRAM",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "d9c641cf34": {
+    "name": "Lenovo LOQ",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "15IRX9",
+      "Processor": "Intel Core i7 13th Gen 13650HX",
+      "Memory": "24 GB",
+      "Storage": "512 GB SSD",
+      "Graphics": "NVIDIA GeForce RTX 4060 · 8 GB VRAM",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "8da99f4c0e": {
+    "name": "Lenovo ThinkBook 13s",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "TB13s ITL Gen 2",
+      "Part number": "20V9A03QIH",
+      "Processor": "Intel Core i5 11th Gen 1135G7",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Mineral grey, dual-tone design",
+      "Weight": "1.26 kg"
+    }
+  },
+  "407e53bc03": {
+    "name": "Lenovo Yoga Slim 6",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "14IRH8",
+      "Processor": "Intel Core i7 13th Gen 13700H",
+      "Memory": "16 GB",
+      "Storage": "1 TB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "310a0c65eb": {
+    "name": "Lenovo Yoga Slim 6",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "14IRH8",
+      "Processor": "Intel Core i5 13th Gen 13500H",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "WUXGA · OLED",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "36df6874b3": {
+    "name": "MICROSOFT Surface Pro 12\" Core 8",
+    "specs": {
+      "Brand": "Microsoft",
+      "Model": "MICROSOFT Surface Pro 12\" Core 8",
+      "Processor": "Snapdragon X Plus",
+      "Memory": "16 GB LPDDR5X",
+      "Storage": "256 GB SSD",
+      "Display": "12 inches · PixelSense · Touchscreen",
+      "Graphics": "Integrated Qualcomm Adreno Graphics",
+      "Operating system": "Windows 11 Home",
+      "Webcam": "Full HD front-facing Surface Studio Camera + 10 MP Ultra HD rear-facing camera",
+      "Features": "2-in-1 design"
+    }
+  },
+  "8f325f1289": {
+    "name": "MSI Commercial 14 H Pro",
+    "specs": {
+      "Brand": "MSI",
+      "Model": "Commercial 14 H A13MG vPro-065IN",
+      "Processor": "Intel Core i7 13th Gen 13700H",
+      "Memory": "32 GB",
+      "Storage": "1 TB SSD",
+      "Operating system": "Windows 11 Pro"
+    }
+  },
+  "7f75b1bb3f": {
+    "name": "MSI Katana 15",
+    "specs": {
+      "Brand": "MSI",
+      "Model": "Katana 15 B13UDXK",
+      "Part number": "9S7-158571-2401",
+      "Processor": "Intel Core i5 13th Gen 13420H",
+      "Memory": "16 GB",
+      "Storage": "1 TB SSD",
+      "Display": "15.6 inches · 144 Hz",
+      "Graphics": "NVIDIA GeForce RTX 3050 · 6 GB VRAM",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Black",
+      "Weight": "2.25 Kg"
+    }
+  },
+  "a68b90e4ed": {
+    "name": "MSI Modern 14",
+    "specs": {
+      "Brand": "MSI",
+      "Model": "Modern 14 C7M-062IN",
+      "Processor": "AMD Ryzen 5 Hexa Core 7530U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "99eed2477e": {
+    "name": "MSI Modern 14",
+    "specs": {
+      "Brand": "MSI",
+      "Model": "Modern 14 C12MO-1400IN",
+      "Processor": "Intel Core i5 12th Gen 1235U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "ffe0c93583": {
+    "name": "MSI Modern 14",
+    "specs": {
+      "Brand": "MSI",
+      "Model": "Modern 14 C13M-116IN",
+      "Processor": "Intel Core i5 13th Gen 1334U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "fccd98584c": {
+    "name": "MSI Modern 15 H AI",
+    "specs": {
+      "Brand": "MSI",
+      "Model": "Modern 15 H AI C1MG-046IN",
+      "Processor": "Core Ultra 7 155H",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "FHD · IPS · 60 Hz",
+      "Graphics": "Intel Arc",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Classic Black",
+      "Weight": "1.9Kg"
+    }
+  },
+  "e6da3b3f50": {
+    "name": "MSI Modern 15",
+    "specs": {
+      "Brand": "MSI",
+      "Model": "Modern 15 B12MO-1049IN",
+      "Processor": "Intel Core i3 12th Gen 1215U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "cdd7d81749": {
+    "name": "MSI Modern 15",
+    "specs": {
+      "Brand": "MSI",
+      "Model": "Modern 15 B12MO",
+      "Processor": "Intel Core i3 12th Gen 1215U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "bfee7d8b2c": {
+    "name": "MSI Modern 15",
+    "specs": {
+      "Brand": "MSI",
+      "Model": "Modern 15 B13M-883IN",
+      "Processor": "Intel Core i3 13th Gen 1315U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "58d1fa23e4": {
+    "name": "MSI Prestige 14",
+    "specs": {
+      "Brand": "MSI",
+      "Model": "Prestige 14 A10RAS-097IN",
+      "Processor": "Intel Core i7 10th Gen 10510U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 10 Home"
+    }
+  },
+  "f3ab257616": {
+    "name": "Samsung Galaxy Book2 Pro",
+    "specs": {
+      "Brand": "Samsung",
+      "Model": "NP930XED-KB3IN",
+      "Processor": "Intel Core i5 12th Gen 1240P",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "AMOLED",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "7ea409c978": {
+    "name": "Samsung Galaxy Book4 Edge Series Copilot AI-PC",
+    "specs": {
+      "Brand": "Samsung",
+      "Model": "NP750XQB-KA1IN",
+      "Processor": "Snapdragon X",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · FHD",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Sapphire Blue",
+      "Features": "Metal chassis"
+    }
+  },
+  "8de6523852": {
+    "name": "Samsung Galaxy Book4",
+    "specs": {
+      "Brand": "Samsung",
+      "Model": "NP750XGJ",
+      "Part number": "NP750XGJ-LG7IN",
+      "Processor": "Intel Core i5 13th Gen 1335U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · Full HD",
+      "Graphics": "Intel Iris XE Graphics",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Gray"
+    }
+  },
+  "8c4e3d6137": {
+    "name": "Samsung Galaxy Book4",
+    "specs": {
+      "Brand": "Samsung",
+      "Model": "NP750XGJ-KG3IN / NP750XGJ-LG3IN / NP750XGJ-LG8IN",
+      "Part number": "NP750XGJ-KG3IN",
+      "Processor": "Intel Core i7 13th Gen 1355U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · Full HD · 60 Hz",
+      "Graphics": "Intel Iris XE Graphics",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Gray",
+      "Webcam": "1MP with 720p| Dolby Atmos | Microphone: 1 Headphone out/Mic-in Combo | FingerPrint Reader",
+      "Ports": "2 USB Type-C, 2 USB 3.2 Type-A, 1 HDMI, 1 MicroSD Card Reader, 1 RJ45 LAN Port | Wi-Fi 6 | Without CD-drive |Battery: 54 Watt Hours, Charger: 45W USB Type-C Adapter"
+    }
+  },
+  "e9b9d13617": {
+    "name": "Samsung Galaxy Book5 AI",
+    "specs": {
+      "Brand": "Samsung",
+      "Model": "NP750XHD",
+      "Processor": "Core Ultra 5 225U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "e255710a39": {
+    "name": "Acer Nitro V",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "ANV15-51- 55B9/ ANV15-51-578G",
+      "Processor": "Intel Core i5 13th Gen 13420H",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · 144 Hz",
+      "Graphics": "NVIDIA GeForce RTX 4050 · 6 GB VRAM",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "cdb66f80ba": {
+    "name": "HP Victus",
+    "specs": {
+      "Brand": "HP",
+      "Model": "15-fa2700TX",
+      "Part number": "B7GP4PA",
+      "Processor": "Intel Core i5 13th Gen 13420H",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "FHD · IPS · 144 Hz",
+      "Graphics": "NVIDIA GeForce RTX 3050 · 6 GB VRAM",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Mica Silver",
+      "Weight": "2.3kg"
+    }
+  },
+  "9c3942be1c": {
+    "name": "Acer Swift Neo",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "UN.35GSI.007",
+      "Processor": "Core Ultra 5 115U",
+      "Memory": "16 GB LPDDR5",
+      "Storage": "1 TB SSD",
+      "Display": "14.0 inches · WUXGA · IPS",
+      "Graphics": "Intel Integrated Arc Graphics",
+      "Operating system": "Windows 11 Home",
+      "Keyboard": "Full-Size FineTip Backlit Keyboard with dedicated Copilot Key",
+      "Webcam": "Full HD 1080p Web Camera with Temporal Noise Reduction",
+      "Ports": "2x Full-Function USB Type-C ports, 1x USB 3.2 Type-A port, 1x HDMI 2.0 out, 3.5mm Headphone/Microphone Combo Jack",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.2",
+      "Features": "Office 2024 · Microsoft 365 Basic"
+    }
+  },
+  "cddfe37993": {
+    "name": "MICROSOFT Surface Pro 12\" Core 8",
+    "specs": {
+      "Brand": "Microsoft",
+      "Model": "EP2-27670",
+      "Processor": "Snapdragon X Plus",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Display": "12 inches · PixelSense · Touchscreen",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Platinum",
+      "Features": "2-in-1 design"
+    }
+  },
+  "951171d2d1": {
+    "name": "HP 15-fc0156AU / 15-fc0690AU",
+    "specs": {
+      "Brand": "HP",
+      "Model": "15-fc0156AU / 15-fc0690AU",
+      "Processor": "AMD Ryzen 5 Quad Core 7520U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "32373fc39a": {
+    "name": "HP 15 (i3 14th Gen)",
+    "specs": {
+      "Brand": "HP",
+      "Model": "15-fd1253TU/ 15-fd1225TU",
+      "Processor": "Core 3 100U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "06351fd106": {
+    "name": "Apple MacBook AIR M2",
+    "specs": {
+      "Brand": "Apple",
+      "Model": "MLY13HN/A",
+      "Processor": "Apple M2 1080p",
+      "Memory": "8 GB unified memory",
+      "Storage": "256 GB SSD",
+      "Display": "Liquid Retina",
+      "Operating system": "macOS Monterey",
+      "Colour": "Starlight",
+      "Keyboard": "Backlit keyboard"
+    }
+  },
+  "a3788c6f79": {
+    "name": "Acer Aspire 3",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "A324-51",
+      "Processor": "Intel Core i3 12th Gen 1215U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "2eb3fd90be": {
+    "name": "Apple MacBook AIR M2",
+    "specs": {
+      "Brand": "Apple",
+      "Model": "MLY13HN/A",
+      "Processor": "Apple M2 1080p",
+      "Memory": "8 GB",
+      "Storage": "256 GB SSD",
+      "Display": "Liquid Retina",
+      "Operating system": "macOS Monterey",
+      "Colour": "Starlight",
+      "Keyboard": "Backlit keyboard"
+    }
+  },
+  "b8da997698": {
+    "name": "Acer Chromebook",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "CB314-3H-C5QE/ CB314-3H-C0BZ",
+      "Processor": "Celeron Dual Core N4500",
+      "Memory": "8 GB",
+      "Storage": "128 GB eMMC",
+      "Display": "14.0 inches · Full HD",
+      "Graphics": "Intel UHD Graphics",
+      "Operating system": "ChromeOS",
+      "Colour": "Black",
+      "Ports": "2 x USB 3.2 Gen 1 Port, 2 x USB Type-C Port",
+      "Weight": "1.45 KG"
+    }
+  },
+  "f16d83c1c9": {
+    "name": "Acer Chromebook Plus",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "CB515-2H-34YL",
+      "Processor": "Intel Core i3 13th Gen 1315U",
+      "Memory": "8 GB",
+      "Storage": "256 GB SSD",
+      "Operating system": "ChromeOS"
+    }
+  },
+  "e0cd114b01": {
+    "name": "ASUS Chromebook",
+    "specs": {
+      "Brand": "ASUS",
+      "Model": "CX1500CKA-NJ0395",
+      "Processor": "Celeron Dual Core N4500",
+      "Memory": "8 GB",
+      "Storage": "128 GB eMMC",
+      "Operating system": "ChromeOS"
+    }
+  },
+  "dda58563b8": {
+    "name": "HP Chromebook",
+    "specs": {
+      "Brand": "HP",
+      "Model": "14a-ca0504TU",
+      "Processor": "Celeron Quad Core N4120",
+      "Memory": "4 GB",
+      "Storage": "64 GB eMMC",
+      "Operating system": "ChromeOS"
+    }
+  },
+  "eded2693c3": {
+    "name": "Infinix X1 Slim Series",
+    "specs": {
+      "Brand": "Infinix",
+      "Model": "XL21",
+      "Processor": "Intel Core i3 10th Gen 1005G1",
+      "Memory": "8 GB LPDDR4X",
+      "Storage": "512 GB SSD",
+      "Display": "Full HD · IPS",
+      "Graphics": "Integrated Intel UHD Graphics",
+      "Operating system": "Windows 11 Home",
+      "Webcam": "720p HD Web Camera with Dual Star LED Fill Lights"
+    }
+  },
+  "77c42c73e7": {
+    "name": "Lenovo 100e Chromebook Gen 4",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "82W00004HA",
+      "Processor": "MediaTek Kompanio 520",
+      "Memory": "4 GB",
+      "Storage": "32 GB eMMC",
+      "Display": "11.6 inches",
+      "Operating system": "ChromeOS",
+      "Colour": "Graphite Grey",
+      "Webcam": "Front HD 720p with Privacy Shutter || Speakers:- Stereo speakers, 2W x2",
+      "Ports": "2x USB 3.2 Gen 1,1x USB-C 3.2 Gen 1 (support data transfer, Power Delivery and DisplayPort),1x HDMI 1.4b,1x Headphone / microphone combo jack (3.5mm)",
+      "Weight": "1.23 Kg"
+    }
+  },
+  "4b3f735024": {
+    "name": "Lenovo 100e Chromebook Gen 4",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "100e",
+      "Part number": "82W0000PUS",
+      "Processor": "MediaTek Kompanio 520",
+      "Memory": "8 GB LPDDR4X",
+      "Storage": "64 GB eMMC",
+      "Display": "11.6 inches",
+      "Operating system": "ChromeOS",
+      "Colour": "Graphite Grey"
+    }
+  },
+  "1532b88dfa": {
+    "name": "Lenovo 100e Chromebook Gen 4",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "82W0001DHA",
+      "Processor": "MediaTek Kompanio 528",
+      "Memory": "4 GB LPDDR4X",
+      "Storage": "64 GB eMMC",
+      "Display": "60 Hz",
+      "Graphics": "Integrated ARM Mali-G52 2EE MC2 GPU",
+      "Operating system": "ChromeOS",
+      "Webcam": "720p HD Camera with mechanical privacy shutter"
+    }
+  },
+  "a12d3b0402": {
+    "name": "Lenovo Chromebook",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "14IAN8",
+      "Processor": "Pentium Quad Core N100",
+      "Memory": "4 GB LPDDR5",
+      "Storage": "128 GB eMMC",
+      "Display": "60 Hz",
+      "Graphics": "Integrated Intel UHD Graphics",
+      "Operating system": "ChromeOS",
+      "Webcam": "720p HD Camera with sliding physical block privacy shutter"
+    }
+  },
+  "565dbbf0bb": {
+    "name": "Lenovo Chromebook Duet 11M889",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "Lenovo Chromebook Duet 11M889",
+      "Processor": "MediaTek Kompanio 838",
+      "Memory": "8 GB",
+      "Storage": "128 GB eMMC",
+      "Operating system": "ChromeOS"
+    }
+  },
+  "a839c691ae": {
+    "name": "Lenovo Chromebook",
+    "specs": {
+      "Brand": "Lenovo",
+      "Model": "14M868",
+      "Processor": "MediaTek Kompanio 520",
+      "Memory": "4 GB",
+      "Storage": "128 GB eMMC",
+      "Operating system": "ChromeOS"
+    }
+  },
+  "e0cb4068f4": {
+    "name": "Thomson IN-N15V2C",
+    "specs": {
+      "Brand": "Thomson",
+      "Model": "IN-N15V2C",
+      "Part number": "IN-N15V2C4SL128",
+      "Processor": "Celeron Dual Core N4020",
+      "Memory": "4 GB",
+      "Storage": "128 GB SSD",
+      "Display": "15.6 inches",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Silver",
+      "Weight": "1.56 kg"
+    }
+  },
+  "11ed16631b": {
+    "name": "Thomson NEO Core Series",
+    "specs": {
+      "Brand": "Thomson",
+      "Model": "IN-N15I",
+      "Processor": "Intel Core i3 12th Gen 1215U",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches",
+      "Operating system": "Windows 11 Home",
+      "Weight": "1.65Kg"
+    }
+  },
+  "465448826b": {
+    "name": "Thomson NEO Core Series",
+    "specs": {
+      "Brand": "Thomson",
+      "Model": "IN-N15I",
+      "Processor": "Intel Core i5 12th Gen 1235U",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Grey Brush"
+    }
+  },
+  "8d70559990": {
+    "name": "Thomson Neo Metallic",
+    "specs": {
+      "Brand": "Thomson",
+      "Model": "IN-PX14C",
+      "Processor": "Celeron Dual Core N4020",
+      "Memory": "4 GB",
+      "Storage": "128 GB SSD",
+      "Display": "14.1 inches",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Silver",
+      "Weight": "1.30 kg"
+    }
+  },
+  "be7626e748": {
+    "name": "walker NU14A1",
+    "specs": {
+      "Brand": "Walker",
+      "Model": "NU14A1",
+      "Processor": "Celeron Dual Core N4020",
+      "Memory": "4 GB",
+      "Storage": "128 GB SSD",
+      "Display": "14.1 inches · full HD · IPS",
+      "Operating system": "Windows 11 Home",
+      "Colour": "Gold"
+    }
+  },
+  "a3178276dc": {
+    "name": "ZEBRONICS Pro Series Z",
+    "specs": {
+      "Brand": "Zebronics",
+      "Model": "ZEB-NBC 5S",
+      "Processor": "Intel Core i7 12th Gen 1255U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "59f46ee9b9": {
+    "name": "ZEBRONICS Thin and Light Laptop",
+    "specs": {
+      "Brand": "Zebronics",
+      "Model": "ZEB-NBC 5S",
+      "Processor": "Intel Core i7 12th Gen 1255U",
+      "Memory": "16 GB",
+      "Storage": "512 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "3a643b5ea0": {
+    "name": "realme Book (Slim)",
+    "specs": {
+      "Brand": "realme",
+      "Model": "RMNB1001",
+      "Processor": "Intel Core i3 11th Gen 1115G4",
+      "Memory": "8 GB",
+      "Storage": "256 GB SSD",
+      "Display": "14 inches",
+      "Operating system": "Windows 10 Home",
+      "Colour": "Gray",
+      "Weight": "1.38 Kg"
+    }
+  },
+  "083f4a97e1": {
+    "name": "realme Book(Slim) Evo",
+    "specs": {
+      "Brand": "realme",
+      "Model": "RMNB1002",
+      "Part number": "130290120002",
+      "Processor": "Intel Core i5 11th Gen 1135G7",
+      "Memory": "8 GB",
+      "Storage": "512 GB SSD",
+      "Display": "14 inches",
+      "Operating system": "Windows 10 Home",
+      "Colour": "Real Gray",
+      "Weight": "1.38 kg"
+    }
+  },
+  "54eea470c0": {
+    "name": "Acer Aspire 3",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "A311-45",
+      "Processor": "Celeron Dual Core",
+      "Memory": "8 GB",
+      "Storage": "128 GB SSD",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "3fbcf8ff03": {
+    "name": "Acer Aspire 3",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "A311-45",
+      "Processor": "Celeron Dual Core",
+      "Memory": "8 GB DDR4",
+      "Storage": "256 GB SSD",
+      "Display": "14 inches · Full HD",
+      "Graphics": "Integrated Intel UHD Graphics",
+      "Operating system": "Windows 11 Home",
+      "Webcam": "Integrated HD Webcam",
+      "Ports": "USB Type-A ports, 1x HDMI out, 1x RJ-45 (Ethernet), Audio Combo Jack, Power Input",
+      "Wireless": "Wi-Fi (802.11ac) + Bluetooth",
+      "Weight": "1.45 kg"
+    }
+  },
+  "3ad3824cc5": {
+    "name": "Acer Aspire 3",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "A311-45",
+      "Processor": "Celeron Dual Core N4500",
+      "Memory": "8 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "11.6 inches",
+      "Graphics": "Integrated Intel UHD Graphics",
+      "Operating system": "Windows 11 Home",
+      "Webcam": "Integrated HD Webcam",
+      "Ports": "USB Type-A ports, 1x HDMI out, 1x RJ-45 (Ethernet), Audio Combo Jack, Power Input",
+      "Wireless": "Wi-Fi (802.11ac) + Bluetooth",
+      "Weight": "1 kg"
+    }
+  },
+  "66b29c8b14": {
+    "name": "Acer Aspire 3",
+    "specs": {
+      "Brand": "Acer",
+      "Model": "A311-45",
+      "Processor": "Celeron Dual Core",
+      "Memory": "8 GB",
+      "Storage": "256 GB",
+      "Operating system": "Windows 11 Home"
+    }
+  },
+  "99d94f213d": {
+    "name": "Dell Precision 5560",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 5560",
+      "Processor": "Intel Core i7-11850H",
+      "Memory": "16 GB DDR4",
+      "Priced configuration": "512 GB SSD",
+      "Display": "15.6 inches · 1920 × 1200",
+      "Graphics": "NVIDIA RTX A2000 · 4 GB GDDR6",
+      "Keyboard": "Premium spill-resistant backlit keyboard with precision glass touchpad",
+      "Ports": "2 × Thunderbolt 4 · USB-C · SD card reader",
+      "Wireless": "Intel Wi-Fi 6E AX210 (802.11ax) 2x2 + Bluetooth 5.2",
+      "Weight": "1.84 kg"
+    }
+  },
+  "95805a1c17": {
+    "name": "Dell Precision 5570",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 5570",
+      "Processor": "Intel Core i7-12700H",
+      "Memory": "16 GB DDR5",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · FHD · WVA · Touchscreen",
+      "Graphics": "Nvidia RTX A1000",
+      "Keyboard": "Premium spill-resistant backlit keyboard with precision glass touchpad",
+      "Ports": "2x Thunderbolt 4 Type-C (Power Delivery and DisplayPort), 1x USB 3.2 Gen 2 Type-C (Power Delivery and DisplayPort), Full-size SD Card Reader, Universal Audio Combo Jack",
+      "Wireless": "Intel Wi-Fi 6E AX211 (802.11ax) 2x2 + Bluetooth 5.2",
+      "Weight": "1.84 kg"
+    }
+  },
+  "fb25dcf6f7": {
+    "name": "Dell Precision 7760",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 7760",
+      "Processor": "Intel Core i7-11850H",
+      "CPU details": "8 cores · 16 threads · up to 4.8 GHz",
+      "Memory": "32 GB DDR4",
+      "Storage": "512 GB SSD · NVMe",
+      "Display": "17.3 inches · 1920 × 1080 · IPS",
+      "Graphics": "NVIDIA RTX A3000 · 6 GB GDDR6",
+      "Operating system": "Windows 11 Pro",
+      "Keyboard": "Premium spill-resistant full-size keyboard with numeric keypad",
+      "Ports": "Thunderbolt 4 · USB-A · HDMI · Mini DisplayPort · Ethernet · SD card reader",
+      "Wireless": "Intel Wi-Fi 6E AX210 (802.11ax) + Bluetooth 5.2",
+      "Weight": "3.01 kg"
+    }
+  },
+  "eda2e900f1": {
+    "name": "Dell Precision 7560",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 7560",
+      "Processor": "Intel Xeon W-11855M",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB NVMe SSD",
+      "Display": "15.6 inches · 1920 × 1080",
+      "Graphics": "NVIDIA RTX A3000 · 6 GB GDDR6",
+      "Keyboard": "Premium spill-resistant full-size backlit keyboard with numeric keypad",
+      "Ports": "Thunderbolt 4 · USB-A · HDMI · Mini DisplayPort · Ethernet · SD card reader",
+      "Wireless": "Intel Wi-Fi 6E (802.11ax) + Bluetooth 5.2",
+      "Weight": "2.45 kg"
+    }
+  },
+  "c4f4276a20": {
+    "name": "Dell Precision 7760",
+    "specs": {
+      "Brand": "Dell",
+      "Model": "Dell Precision 7760",
+      "Processor": "Intel Core i7-11850H",
+      "CPU details": "8 cores · 16 threads · up to 4.8 GHz",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD · NVMe",
+      "Display": "17.3 inches · 1920 × 1080 · IPS",
+      "Graphics": "NVIDIA RTX A3000 · 6 GB GDDR6",
+      "Keyboard": "Premium spill-resistant full-size keyboard with numeric keypad",
+      "Ports": "Thunderbolt 4 · USB-A · HDMI · Mini DisplayPort · Ethernet · SD card reader",
+      "Wireless": "Intel Wi-Fi 6E AX210 (802.11ax) + Bluetooth 5.2",
+      "Weight": "3.01 kg"
+    }
+  },
+  "e2d159e4a5": {
+    "name": "HP ZBook Fury 15 G7",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP ZBook Fury 15 G7",
+      "Processor": "Xeon W-10885M",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · Full HD · IPS",
+      "Graphics": "RTX 3000",
+      "Keyboard": "HP Premium Quiet Keyboard – full-size, backlit, with numeric keypad and TrackPoint",
+      "Ports": "2x Thunderbolt 3 Type-C (Power Delivery, DisplayPort 1.4), 2x USB 3.1 Gen 1 (1 charging), 1x Mini DisplayPort 1.4, 1x HDMI 2.0b, RJ-45 Gigabit Ethernet, SD Card Reader, Headphone/Microphone Combo",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.0",
+      "Weight": "2.42 kg"
+    }
+  },
+  "969d29432e": {
+    "name": "HP ZBook Power 15 G8",
+    "specs": {
+      "Brand": "HP",
+      "Model": "HP ZBook Power 15 G8",
+      "Processor": "Intel Core i7-11850H",
+      "Memory": "16 GB DDR4",
+      "Storage": "512 GB SSD",
+      "Display": "15.6 inches · Full HD · IPS",
+      "Graphics": "Nvidia RTX A2000",
+      "Keyboard": "Premium spill-resistant full-size keyboard with numeric keypad",
+      "Ports": "1x Thunderbolt 4 Type-C (Power Delivery, DisplayPort 1.4), 3x USB 3.2 Gen 1 (1 charging), 1x HDMI 2.0, RJ-45 Gigabit Ethernet, Headphone/Microphone Combo",
+      "Wireless": "Intel Wi-Fi 6 (802.11ax) + Bluetooth 5.0",
+      "Weight": "1.90 kg"
+    }
+  },
+  "ca0bd6a4de": {
+    "name": "MacBook Pro A1990 EMC 3215",
+    "specs": {
+      "Brand": "Apple",
+      "Model": "MacBook Pro A1990 EMC 3215",
+      "Processor": "Intel Core i7-8750H",
+      "Memory": "16 GB DDR4",
+      "Storage": "256 GB SSD",
+      "Display": "15.4 inches · 2880 × 1800 · Retina",
+      "Graphics": "AMD Radeon Pro 555X",
+      "Ports": "4 × Thunderbolt 3 (USB-C)",
+      "Features": "Touch Bar and Touch ID"
+    }
+  },
+  "1fb423ffd1": {
+    "name": "MacBook Pro A2141 EMC 3347",
+    "specs": {
+      "Brand": "Apple",
+      "Model": "MacBook Pro A2141 EMC 3347",
+      "Processor": "Intel Core i7-9750H",
+      "Memory": "16 GB DDR4",
+      "Priced configuration": "512 GB SSD",
+      "Display": "16 inches · IPS",
+      "Graphics": "Dual Graphics: AMD Radeon Pro 5300M (4 GB GDDR6) + Integrated Intel UHD Graphics 630",
+      "Keyboard": "Full-size Backlit Magic Keyboard with Touch Bar & Integrated Touch ID Sensor",
+      "Webcam": "720p FaceTime HD Camera",
+      "Ports": "4x Thunderbolt 3 (USB-C) ports supporting Charging, DisplayPort, and Thunderbolt (up to 40 GB/s)",
+      "Wireless": "802.11ac Wi-Fi + Bluetooth 5.0 Wireless Technology",
+      "Weight": "2.0 kg"
+    }
+  }
+}

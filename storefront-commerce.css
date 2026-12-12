@@ -1,0 +1,218 @@
+.catalog-skeleton article i,
+.catalog-skeleton article span,
+.commerce-skeleton,
+.productPhoto:has(img:not([data-loaded]))::before {
+  display: block;
+  border-radius: 9px;
+  background: linear-gradient(105deg, #1d2b40 23%, #30435f 44%, #1d2b40 65%);
+  background-size: 250% 100%;
+  animation: voxen-shimmer 1.5s linear infinite;
+}
+@keyframes voxen-shimmer {
+  to {
+    background-position: -170% 0;
+  }
+}
+.catalog-skeleton article {
+  min-width: 0;
+}
+.catalog-skeleton article i {
+  height: clamp(104px, 13vw, 195px);
+  margin-bottom: 13px;
+}
+.catalog-skeleton article span {
+  height: 13px;
+  margin-bottom: 10px;
+}
+.catalog-skeleton article span:nth-child(2) {
+  width: 42%;
+}
+.catalog-skeleton article span:nth-child(3) {
+  width: 80%;
+}
+.catalog-skeleton article span:last-child {
+  height: 33px;
+  width: 68%;
+  margin: 16px 0 0;
+}
+.productPhoto:has(img:not([data-loaded]))::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.productPhoto .imageLabel {
+  z-index: 2;
+}
+.commerce-skeleton {
+  width: min(100%, 630px);
+  height: 180px;
+}
+.product-description {
+  color: #d7e4f6;
+  white-space: pre-wrap;
+  margin: 0 0 16px;
+}
+.customer-commerce,
+.checkout-form,
+.order-receipt {
+  width: min(100%, 720px);
+}
+.customer-commerce h1 {
+  margin: 8px 0 19px;
+  font-size: clamp(25px, 4vw, 37px);
+}
+.commerce-box {
+  padding: clamp(14px, 3vw, 25px);
+  margin: 12px 0;
+  border: 1px solid #34455d;
+  border-radius: 13px;
+  background: #172338;
+}
+.commerce-box h2 {
+  margin: 0 0 8px;
+}
+.commerce-box label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #dce9fb;
+}
+.commerce-box input,
+.commerce-box textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  border: 1px solid #465a77;
+  border-radius: 8px;
+  background: #111e31;
+  color: #fff;
+  padding: 9px 11px;
+}
+.commerce-box textarea {
+  resize: vertical;
+}
+.commerce-box input:focus-visible,
+.commerce-box button:focus-visible,
+.commerce-box a:focus-visible {
+  outline: 2px solid #83b9ff;
+  outline-offset: 2px;
+}
+.commerce-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.checkout-form,
+.account-form {
+  display: grid;
+  gap: 14px;
+}
+.checkout-form p,
+.customer-commerce p {
+  margin: 0;
+}
+.checkout-form small {
+  color: #a9bdde;
+  font-weight: 450;
+}
+.account-link {
+  color: #9bc9ff;
+  width: max-content;
+  max-width: 100%;
+  min-height: 34px;
+}
+.commerce-coupon {
+  display: flex;
+  align-items: end;
+  gap: 9px;
+}
+.commerce-coupon label {
+  max-width: 230px;
+  flex: 1;
+}
+.commerce-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.commerce-coupon button,
+.commerce-actions button,
+.account-heading button {
+  min-height: 44px;
+}
+.commerce-total {
+  width: min(100%, 350px);
+  padding: 0;
+}
+.commerce-total div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #34455d;
+}
+.commerce-total div:last-child {
+  font-weight: 700;
+  color: #fff;
+}
+.commerce-error {
+  border-radius: 8px;
+  background: #402537;
+  padding: 10px;
+  color: #ffdce1;
+}
+.checkout-form button[type="submit"] {
+  justify-self: start;
+}
+.order-receipt {
+  display: grid;
+  gap: 8px;
+}
+.order-receipt > svg {
+  color: #9bcbff;
+}
+.account-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.account-heading > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.account-heading h2 {
+  margin: 0;
+}
+.customer-order summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+.customer-order summary strong {
+  color: #aaceff;
+}
+@media (max-width: 520px) {
+  .commerce-fields {
+    grid-template-columns: 1fr;
+  }
+  .customer-order summary {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-skeleton article i,
+  .catalog-skeleton article span,
+  .commerce-skeleton,
+  .productPhoto:has(img:not([data-loaded]))::before {
+    animation: none;
+  }
+}

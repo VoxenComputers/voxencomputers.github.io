@@ -1,0 +1,275 @@
+<section
+  id="configurator-section"
+  class="max-w-[1400px] mx-auto mb-20 text-sm md:text-base"
+>
+  <div class="flex flex-col lg:flex-row gap-8">
+    <!-- Left Panel -->
+    <div class="lg:w-2/3 min-w-0 flex flex-col gap-6">
+      <!-- Header with title & total (mobile) -->
+      <div
+        class="flex justify-between items-center lg:hidden p-4 rounded-xl sticky top-0 z-40 shadow-lg border border-slate-700"
+        style="background-color: #0f172a"
+      >
+        <span class="font-bold">Total Price</span>
+        <span id="mobile-grand-total" class="font-bold primary text-xl"
+          >₹0.00</span
+        >
+      </div>
+
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight">Custom PC builder</h1>
+        <p class="mt-2 text-sm text-slate-300">
+          Prices estimated on 12 Dec 2026. Confirm stock, final price and
+          compatibility with Voxen.
+        </p>
+      </div>
+      <input
+        id="part-search"
+        type="search"
+        placeholder="Search this category"
+        aria-label="Search this category"
+        class="bg-slate-800 p-3 rounded-xl border border-slate-600"
+      />
+      <div
+        class="glass p-2 rounded-xl flex overflow-x-auto gap-2 scrollbar-hide border border-slate-700"
+        id="config-tabs"
+      >
+        <!-- JS injected tabs -->
+      </div>
+
+      <!-- Filters/Information Bar -->
+      <div
+        class="glass p-4 rounded-xl flex flex-wrap justify-between items-center text-sm text-gray-400 border border-slate-700"
+        id="config-info-bar"
+      >
+        <div id="platform-info" class="mb-2 sm:mb-0">
+          Selected Platform: <span class="text-white">None</span>
+        </div>
+        <div class="flex gap-2" id="brand-filters">
+          <!-- Brand filters -->
+        </div>
+      </div>
+
+      <!-- Component List -->
+      <div id="component-list" class="flex flex-col gap-4">
+        <!-- JS injected parts -->
+      </div>
+    </div>
+
+    <!-- Right Panel (Your Build) -->
+    <div class="lg:w-1/3 min-w-0">
+      <div class="flex flex-col gap-6 sticky top-24">
+        <!-- Required Components Missing Alert -->
+        <div
+          id="required-components-box"
+          class="glass border border-yellow-700/50 p-5 rounded-xl bg-[rgba(133,77,14,0.15)]"
+        >
+          <h3
+            class="text-base font-bold text-yellow-500 mb-2 flex items-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 text-yellow-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"
+              ></path>
+            </svg>
+            Required Components Missing
+          </h3>
+          <p class="text-xs text-gray-400 mb-3">
+            Please select all mandatory components to proceed:
+          </p>
+          <div id="missing-badges" class="flex flex-wrap gap-2">
+            <!-- JS injected missing component badges -->
+          </div>
+        </div>
+
+        <!-- All Compatible Success (hidden by default) -->
+        <div
+          id="compatibility-success"
+          class="glass border border-green-900/50 p-5 rounded-xl bg-[rgba(34,197,94,0.08)] hidden"
+        >
+          <div
+            class="flex items-center gap-2 text-sm text-green-400 font-semibold"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              ></path>
+            </svg>
+            All parts selected. Confirm fit with Voxen.
+          </div>
+        </div>
+
+        <!-- Your Build Section -->
+        <div class="glass border border-slate-700 p-6 rounded-xl">
+          <h2 class="text-xl font-bold mb-4">Your Build</h2>
+          <div
+            id="build-summary"
+            class="flex flex-col gap-3 max-h-[50vh] overflow-y-auto pr-2 custom-scrollbar"
+          >
+            <!-- JS injected summary items -->
+          </div>
+
+          <!-- Total Price -->
+          <div class="mt-5 pt-4 border-t border-slate-700">
+            <div class="flex justify-between items-end">
+              <span class="text-gray-400 text-sm">Total Price</span>
+              <span id="build-total" class="text-2xl font-bold primary"
+                >₹0.00</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery Options -->
+        <div class="glass border border-slate-700 p-6 rounded-xl">
+          <h3 class="text-sm text-gray-400 mb-3">Delivery Option</h3>
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <label class="cursor-pointer">
+              <input
+                type="radio"
+                name="delivery"
+                value="pickup"
+                class="peer hidden"
+                checked
+              />
+              <div
+                class="border border-slate-700 bg-[rgba(255,255,255,0.02)] rounded-lg p-3 peer-checked:border-[#3B82F6] peer-checked:bg-[rgba(59,130,246,0.1)] transition hover:border-slate-500 h-full flex flex-col justify-center"
+              >
+                <div class="font-bold text-sm text-white text-center">
+                  Store Pickup
+                </div>
+                <div class="text-green-500 text-xs text-center mt-1">Free</div>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input
+                type="radio"
+                name="delivery"
+                value="delivery"
+                class="peer hidden"
+              />
+              <div
+                class="border border-slate-700 bg-[rgba(255,255,255,0.02)] rounded-lg p-3 peer-checked:border-[#3B82F6] peer-checked:bg-[rgba(59,130,246,0.1)] transition hover:border-slate-500 h-full flex flex-col justify-center"
+              >
+                <div class="font-bold text-sm text-white text-center">
+                  Home Delivery
+                </div>
+                <div class="text-yellow-500 text-xs text-center mt-1">
+                  ₹2,850
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Grand Total -->
+          <div class="flex flex-col gap-3">
+            <div class="h-px bg-slate-700 w-full"></div>
+            <div class="flex justify-between items-end">
+              <span class="text-gray-300 font-bold">Grand Total</span>
+              <span id="grand-total" class="text-2xl font-bold primary"
+                >₹0.00</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Compatibility Status -->
+        <div class="glass border border-slate-700 p-6 rounded-xl">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <svg
+              class="w-5 h-5 text-green-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              ></path>
+            </svg>
+            Compatibility
+          </h3>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-col">
+              <span class="text-gray-400 text-xs">Estimated Power Draw</span>
+              <span id="estimated-power" class="text-white font-bold text-sm"
+                >0W</span
+              >
+            </div>
+            <div class="flex flex-col">
+              <span class="text-gray-400 text-xs">Recommended PSU</span>
+              <span id="recommended-psu" class="text-white font-bold text-sm"
+                >0W+</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col gap-3">
+          <button
+            id="missing-btn"
+            class="w-full bg-[rgba(133,77,14,0.2)] text-yellow-500 border border-yellow-700/50 hover:bg-[rgba(133,77,14,0.3)] px-6 py-3 rounded-lg font-semibold transition text-sm"
+          >
+            7 required components missing
+          </button>
+
+          <button
+            id="download-spec-btn"
+            class="w-full bg-[#1e40af] text-white border border-[#1e3a8a] hover:bg-[#1d4ed8] px-6 py-3 rounded-lg font-semibold transition text-sm flex items-center justify-center gap-2"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+              ></path>
+            </svg>
+            Download Spec Sheet
+          </button>
+
+          <button
+            id="checkout-btn"
+            class="w-full bg-[#1da039] text-white border border-[#1da039] hover:bg-[#16852e] hover:border-[#16852e] transition shadow-[0_0_15px_rgba(29,160,57,0.3)] px-6 py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2"
+          >
+            <svg
+              class="w-5 h-5 flex-shrink-0"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"
+              />
+            </svg>
+            Speak to Builder
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

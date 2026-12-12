@@ -1,0 +1,6 @@
+.tools/
+private/
+node_modules/
+dist/
+preview.jpg
+check.png
