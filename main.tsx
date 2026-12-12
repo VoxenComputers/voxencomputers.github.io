@@ -148,6 +148,14 @@ type Catalog = {
   parts: Part[];
 };
 const staticCatalog: Catalog = { products, details: productDetails, parts };
+async function hostedCatalog<T>(path: "catalog" | "components"): Promise<T> {
+  const response = await fetch("https://voxen-admin.onrender.com/api/" + path, {
+    signal: AbortSignal.timeout(90000),
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Catalogue unavailable");
+  return response.json();
+}
 
 function useCatalog() {
   const [data, setData] = useState<Catalog | null>(null);
@@ -166,6 +174,13 @@ function useCatalog() {
       } catch {
         if (mounted && request === latest)
           setData((previous) => previous ?? staticCatalog);
+        try {
+          const catalog = await hostedCatalog<Catalog>("catalog");
+          if (mounted && request === latest) setData(catalog);
+        } catch {
+          if (mounted && request === latest)
+            setData((previous) => previous ?? staticCatalog);
+        }
       }
     }
     void refresh();
@@ -1607,7 +1622,9 @@ function Builder({
     setReady(false);
     Promise.all([
       import("./builder.js"),
-      commerce<unknown[]>("components").catch(() => undefined),
+      commerce<unknown[]>("components")
+        .catch(() => hostedCatalog<unknown[]>("components"))
+        .catch(() => undefined),
     ]).then(([{ mountBuilder }, components]) => {
       if (disposed || !node) return;
       mountBuilder(node, partId, components, onEnquiry);
