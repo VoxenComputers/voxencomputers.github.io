@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.voxencomputers.shop/sitemap.xml
+Sitemap: https://voxencomputers.github.io/sitemap.xml
