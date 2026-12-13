@@ -33,7 +33,11 @@ export function StoreAccount({
     let active = true;
     const query = new URLSearchParams(location.search);
     const hash = new URLSearchParams(location.hash.slice(1));
-    const callback = query.get("account") === "1";
+    const callback =
+      query.get("account") === "1" ||
+      query.has("code") ||
+      query.has("error") ||
+      query.has("error_code");
     const failed =
       query.has("error") ||
       hash.has("error") ||

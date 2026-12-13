@@ -131,7 +131,14 @@ export function normalizeLegacyHash(rawHash) {
 export function routeFromLocation(loc, products = []) {
   try {
     const search = new URLSearchParams(loc.search || "");
-    if (search.get("account") === "1") return "Account";
+    if (
+      search.get("account") === "1" ||
+      search.has("code") ||
+      search.has("error") ||
+      search.has("error_code")
+    ) {
+      return "Account";
+    }
 
     const rawPath = (loc.pathname || "/").replace(/\/+$/, "") || "/";
     if (rawPath !== "/" && rawPath !== "/index.html") {

@@ -607,7 +607,13 @@ function App() {
   }
   useEffect(() => {
     const search = new URLSearchParams(location.search);
-    if (search.get("account") === "1" || search.has("code")) return;
+    if (
+      search.get("account") === "1" ||
+      search.has("code") ||
+      search.has("error") ||
+      search.has("error_code")
+    )
+      return;
     if (
       location.hash &&
       !location.hash.startsWith("#access_token=") &&
