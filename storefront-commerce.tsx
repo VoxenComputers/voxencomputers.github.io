@@ -16,6 +16,22 @@ const whatsapp = (message: string) =>
   "https://wa.me/918849993205?text=" + encodeURIComponent(message);
 const attribution = captureAttribution();
 
+function syncHostedAccount(session: { access_token?: string; user?: { id: string } } | null) {
+  if (!session?.access_token || !session.user?.id) return;
+  try {
+    if (sessionStorage.getItem("voxen-synced-user") === session.user.id) return;
+    sessionStorage.setItem("voxen-synced-user", session.user.id);
+  } catch {}
+  void fetch("https://voxen-admin.onrender.com/api/account/sync", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + session.access_token },
+  }).catch(() => {
+    try {
+      sessionStorage.removeItem("voxen-synced-user");
+    } catch {}
+  });
+}
+
 export function StoreAccount({
   connected,
   pending,
@@ -52,6 +68,7 @@ export function StoreAccount({
       if (connected && !callback) return commerce<AccountData>("account");
       const { data, error } = await (await auth()).getSession();
       if (error) throw error;
+      syncHostedAccount(data.session);
       const account = browserAccount(data.session?.user ?? null);
       if (query.has("code") && !account.account && !failed)
         account.notice = "Sign in with your email and password to continue.";
@@ -114,6 +131,7 @@ export function StoreAccount({
             })
           : await client.signInWithPassword(credentials);
         if (error) throw error;
+        syncHostedAccount(data.session);
         setData({
           ...browserAccount(data.session?.user ?? null),
           notice:
