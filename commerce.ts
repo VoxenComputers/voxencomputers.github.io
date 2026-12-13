@@ -24,6 +24,8 @@ export type Account = {
   name: string;
   email: string;
   phone: string;
+  city?: string;
+  pincode?: string;
   createdAt: string;
   lastLoginAt: string;
 };

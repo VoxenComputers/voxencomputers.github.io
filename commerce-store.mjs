@@ -643,8 +643,8 @@ export class CommerceStore {
 }
 
 export function publicAccount(account) {
-  const { id, name, email, phone, createdAt, lastLoginAt } = account;
-  return { id, name, email, phone, createdAt, lastLoginAt };
+  const { id, name, email, phone, city = "", pincode = "", createdAt, lastLoginAt } = account;
+  return { id, name, email, phone, city, pincode, createdAt, lastLoginAt };
 }
 export function publicOrder(order) {
   const {

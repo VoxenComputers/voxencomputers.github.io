@@ -46,12 +46,38 @@ export function browserAccount(user: User | null): AccountData {
             user.email ||
             "Voxen customer",
           email: user.email ?? "",
-          phone: "",
+          phone: String(user.user_metadata.phone || user.phone || ""),
+          city: String(user.user_metadata.city || ""),
+          pincode: String(user.user_metadata.pincode || ""),
           createdAt: user.created_at,
           lastLoginAt: user.last_sign_in_at ?? "",
         }
       : null,
     orders: [],
+  };
+}
+
+export async function updateBrowserProfile(input: {
+  name: string;
+  phone: string;
+  city: string;
+  pincode: string;
+}) {
+  const current = await auth();
+  const { data, error } = await current.updateUser({
+    data: {
+      name: input.name,
+      full_name: input.name,
+      phone: input.phone,
+      city: input.city,
+      pincode: input.pincode,
+    },
+  });
+  if (error) throw error;
+  const sessionResult = await current.getSession();
+  return {
+    account: browserAccount(data.user),
+    session: sessionResult.data.session,
   };
 }
 

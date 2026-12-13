@@ -1,5 +1,16 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, ReceiptText, UserRound } from "lucide-react";
+import {
+  ArrowRight,
+  Cpu,
+  Headphones,
+  Heart,
+  Package,
+  Pencil,
+  ReceiptText,
+  RotateCcw,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 import { captureAttribution, commerce, rupees, shortDate } from "./commerce";
 import type { AccountData, LineInput, PublicOrder, Quote } from "./commerce";
 import {
@@ -8,6 +19,7 @@ import {
   callbackUrl,
   deleteAccount,
   googleEnabled,
+  updateBrowserProfile,
 } from "./storefront-auth";
 import { pageHref } from "./storefront-routes.mjs";
 import "./storefront-commerce.css";
@@ -16,10 +28,21 @@ const whatsapp = (message: string) =>
   "https://wa.me/918849993205?text=" + encodeURIComponent(message);
 const attribution = captureAttribution();
 
-function syncHostedAccount(session: { access_token?: string; user?: { id: string } } | null) {
+function initialsOf(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "VX";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function syncHostedAccount(
+  session: { access_token?: string; user?: { id: string } } | null,
+  force = false,
+) {
   if (!session?.access_token || !session.user?.id) return;
   try {
-    if (sessionStorage.getItem("voxen-synced-user") === session.user.id) return;
+    if (!force && sessionStorage.getItem("voxen-synced-user") === session.user.id)
+      return;
     sessionStorage.setItem("voxen-synced-user", session.user.id);
   } catch {}
   void fetch("https://voxen-admin.onrender.com/api/account/sync", {
@@ -42,6 +65,8 @@ export function StoreAccount({
   const [data, setData] = useState<AccountData | null>(null);
   const [register, setRegister] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [notice, setNotice] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -211,6 +236,52 @@ export function StoreAccount({
     }
   }
 
+  async function saveProfile(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setNotice("");
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") || "").trim();
+    const phone = String(form.get("phone") || "").trim();
+    const city = String(form.get("city") || "").trim();
+    const pincode = String(form.get("pincode") || "").trim();
+    if (name.length < 2) {
+      setError("Enter your full name.");
+      return;
+    }
+    if (phone && !/^[+0-9()\s-]{7,20}$/.test(phone)) {
+      setError("Enter a valid phone number.");
+      return;
+    }
+    if (pincode && !/^\d{6}$/.test(pincode)) {
+      setError("Enter a 6-digit PIN code.");
+      return;
+    }
+    setBusy(true);
+    try {
+      if (connected) {
+        setData(
+          await commerce<AccountData>("account/profile", {
+            name,
+            phone,
+            city,
+            pincode,
+          }),
+        );
+      } else {
+        const result = await updateBrowserProfile({ name, phone, city, pincode });
+        setData(result.account);
+        syncHostedAccount(result.session, true);
+      }
+      setEditing(false);
+      setNotice("Your profile changes have been saved.");
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (pending)
     return (
       <div
@@ -219,12 +290,22 @@ export function StoreAccount({
         aria-label="Loading account"
       />
     );
+  const account = data?.account ?? null;
+  const orders = data?.orders ?? [];
+  const locationSummary = account
+    ? [account.city, account.pincode].filter(Boolean).join(" · ")
+    : "";
   return (
-    <section className="customer-commerce">
-      <h1>My account</h1>
+    <section className={"customer-commerce" + (account ? " account-hub" : "")}>
+      <h1>{account ? "Your account" : "My account"}</h1>
       {error && (
         <p className="commerce-error" role="alert">
           {error}
+        </p>
+      )}
+      {notice && (
+        <p className="account-notice" role="status">
+          {notice}
         </p>
       )}
       {!data && !error ? (
@@ -233,87 +314,318 @@ export function StoreAccount({
           role="status"
           aria-label="Loading account"
         />
-      ) : data?.account ? (
+      ) : account ? (
         <>
-          <div className="commerce-box account-heading">
-            <UserRound aria-hidden="true" />
-            <div>
-              <h2>{data.account.name}</h2>
-              <p>{data.account.email}</p>
+          <div className="commerce-box account-hero">
+            <span className="account-avatar" aria-hidden="true">
+              {initialsOf(account.name)}
+            </span>
+            <div className="account-identity">
+              <h2>{account.name}</h2>
+              <p>{account.email}</p>
+              <small>
+                Member since {shortDate(account.createdAt)}
+                {locationSummary ? ` · ${locationSummary}` : ""}
+              </small>
             </div>
             <button type="button" disabled={busy} onClick={signOut}>
               Sign out
             </button>
           </div>
-          {connected ? (
+
+          <div className="account-cards" aria-label="Account shortcuts">
             <a
-              className="account-link"
-              href={whatsapp(
-                "Hello Voxen Computers, I would like to request deletion of my account.",
-              )}
+              className="account-card"
+              href="#account-orders"
+              onClick={(event) => {
+                event.preventDefault();
+                document
+                  .getElementById("account-orders")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }}
             >
-              Request account deletion
+              <Package aria-hidden="true" />
+              <div>
+                <h3>Your orders</h3>
+                <p>
+                  {orders.length
+                    ? `${orders.length} saved order${orders.length === 1 ? "" : "s"} & enquiries`
+                    : "Track orders, enquiries & invoices"}
+                </p>
+              </div>
             </a>
-          ) : confirmDelete ? (
-            <div className="commerce-box account-form">
-              <h2>Delete your account?</h2>
-              <p>
-                Your login will be permanently deleted. Order and enquiry
-                records may be retained.
-              </p>
-              <div className="commerce-actions">
-                <button type="button" disabled={busy} onClick={removeAccount}>
-                  Permanently delete account
-                </button>
+            <button
+              type="button"
+              className="account-card"
+              onClick={() => {
+                setEditing(true);
+                setError("");
+                setNotice("");
+                document
+                  .getElementById("account-profile")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              <ShieldCheck aria-hidden="true" />
+              <div>
+                <h3>Login &amp; security</h3>
+                <p>Edit your name, mobile number &amp; PIN code</p>
+              </div>
+            </button>
+            <a className="account-card" href={pageHref("Wishlist")}>
+              <Heart aria-hidden="true" />
+              <div>
+                <h3>Saved &amp; compare</h3>
+                <p>Review your wishlist and compare items</p>
+              </div>
+            </a>
+            <a className="account-card" href={pageHref("Builder")}>
+              <Cpu aria-hidden="true" />
+              <div>
+                <h3>Custom PC Builder</h3>
+                <p>Pick parts and request a build quote</p>
+              </div>
+            </a>
+            <a className="account-card" href={pageHref("Warranty")}>
+              <RotateCcw aria-hidden="true" />
+              <div>
+                <h3>Warranty &amp; returns</h3>
+                <p>1-year laptop warranty &amp; 15-day replacement</p>
+              </div>
+            </a>
+            <a className="account-card" href={pageHref("Support")}>
+              <Headphones aria-hidden="true" />
+              <div>
+                <h3>Customer support</h3>
+                <p>Chat on WhatsApp or view laptop FAQs</p>
+              </div>
+            </a>
+          </div>
+
+          <section
+            id="account-profile"
+            className="commerce-box account-panel"
+            aria-labelledby="profile-heading"
+          >
+            <div className="account-panel-head">
+              <div>
+                <h2 id="profile-heading">Login &amp; security</h2>
+                <p>Manage your contact and delivery details.</p>
+              </div>
+              {!editing && (
                 <button
                   type="button"
                   disabled={busy}
-                  onClick={() => setConfirmDelete(false)}
+                  onClick={() => {
+                    setEditing(true);
+                    setError("");
+                    setNotice("");
+                  }}
                 >
-                  Cancel
+                  <Pencil size={15} aria-hidden="true" /> Edit
                 </button>
-              </div>
+              )}
             </div>
-          ) : (
-            <button
-              type="button"
-              className="account-link"
-              disabled={busy}
-              onClick={() => setConfirmDelete(true)}
-            >
-              Delete account
-            </button>
-          )}
-          {connected && <h2>Your orders</h2>}
-          {connected &&
-            (data.orders.length ? (
-              data.orders.map((order) => (
-                <details
-                  className="commerce-box customer-order"
-                  key={order.number}
-                >
-                  <summary>
-                    <span>
-                      {order.number} · {shortDate(order.createdAt)}
-                    </span>
-                    <strong>
-                      {order.status} · {rupees(order.total)}
-                    </strong>
-                  </summary>
-                  <ul>
-                    {order.items.map((item) => (
-                      <li key={item.id}>
-                        {item.qty} × {item.name}
-                      </li>
-                    ))}
-                  </ul>
-                  {order.tracking && <p>Tracking {order.tracking}</p>}
-                  <p>Payment {order.payment}</p>
-                </details>
-              ))
+
+            {editing ? (
+              <form className="account-edit-form" onSubmit={saveProfile}>
+                <div className="commerce-fields">
+                  <label>
+                    Full name
+                    <input
+                      name="name"
+                      defaultValue={account.name}
+                      autoComplete="name"
+                      minLength={2}
+                      maxLength={100}
+                      required
+                    />
+                  </label>
+                  <label>
+                    Mobile number
+                    <input
+                      name="phone"
+                      type="tel"
+                      defaultValue={account.phone}
+                      autoComplete="tel"
+                      placeholder="+91 98765 43210"
+                      maxLength={32}
+                    />
+                  </label>
+                  <label>
+                    City
+                    <input
+                      name="city"
+                      defaultValue={account.city || ""}
+                      autoComplete="address-level2"
+                      placeholder="Ahmedabad"
+                      maxLength={80}
+                    />
+                  </label>
+                  <label>
+                    PIN code
+                    <input
+                      name="pincode"
+                      inputMode="numeric"
+                      pattern="[0-9]{6}"
+                      defaultValue={account.pincode || ""}
+                      autoComplete="postal-code"
+                      placeholder="380001"
+                      maxLength={6}
+                    />
+                  </label>
+                </div>
+                <div className="commerce-actions">
+                  <button className="primary" type="submit" disabled={busy}>
+                    {busy ? "Saving…" : "Save changes"}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => {
+                      setEditing(false);
+                      setError("");
+                    }}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </form>
             ) : (
-              <p>Enquiries you submit while signed in will appear here.</p>
-            ))}
+              <dl className="account-details-list">
+                <div>
+                  <dt>Name</dt>
+                  <dd>{account.name}</dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    {account.email}{" "}
+                    <span className="account-badge">Verified</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Mobile number</dt>
+                  <dd>{account.phone || "Not added"}</dd>
+                </div>
+                <div>
+                  <dt>Delivery location</dt>
+                  <dd>{locationSummary || "Not added"}</dd>
+                </div>
+              </dl>
+            )}
+          </section>
+
+          <section
+            id="account-orders"
+            className="commerce-box account-panel"
+            aria-labelledby="orders-heading"
+          >
+            <div className="account-panel-head">
+              <div>
+                <h2 id="orders-heading">Your orders &amp; enquiries</h2>
+                <p>
+                  {orders.length
+                    ? "Recent orders and quote enquiries placed with Voxen."
+                    : "Track your quote enquiries or message Voxen for an update."}
+                </p>
+              </div>
+              <a className="account-link" href={pageHref("All products")}>
+                Browse products <ArrowRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+            {orders.length ? (
+              <div className="account-orders-list">
+                {orders.map((order) => (
+                  <details
+                    className="commerce-box customer-order"
+                    key={order.number}
+                  >
+                    <summary>
+                      <span>
+                        {order.number} · {shortDate(order.createdAt)}
+                      </span>
+                      <strong>
+                        {order.status} · {rupees(order.total)}
+                      </strong>
+                    </summary>
+                    <ul>
+                      {order.items.map((item) => (
+                        <li key={item.id}>
+                          {item.qty} × {item.name}
+                        </li>
+                      ))}
+                    </ul>
+                    {order.tracking && <p>Tracking {order.tracking}</p>}
+                    <p>Payment {order.payment}</p>
+                  </details>
+                ))}
+              </div>
+            ) : (
+              <div className="account-empty-orders">
+                <p>
+                  No orders recorded on this session yet. Enquiries sent via
+                  WhatsApp or checkout appear here when placed while signed in.
+                </p>
+                <div className="commerce-actions">
+                  <a className="primary" href={pageHref("All products")}>
+                    Shop laptops &amp; PCs <ArrowRight size={16} />
+                  </a>
+                  <a
+                    href={whatsapp(
+                      `Hi Voxen Computers, I'd like to check on an enquiry for ${account.email}.`,
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ask on WhatsApp
+                  </a>
+                </div>
+              </div>
+            )}
+          </section>
+
+          <div className="account-footer-actions">
+            {connected ? (
+              <a
+                className="account-link"
+                href={whatsapp(
+                  "Hello Voxen Computers, I would like to request deletion of my account.",
+                )}
+              >
+                Request account deletion
+              </a>
+            ) : confirmDelete ? (
+              <div className="commerce-box account-form">
+                <h2>Delete your account?</h2>
+                <p>
+                  Your login will be permanently deleted. Order and enquiry
+                  records may be retained.
+                </p>
+                <div className="commerce-actions">
+                  <button type="button" disabled={busy} onClick={removeAccount}>
+                    Permanently delete account
+                  </button>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => setConfirmDelete(false)}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="account-link"
+                disabled={busy}
+                onClick={() => setConfirmDelete(true)}
+              >
+                Delete account
+              </button>
+            )}
+          </div>
         </>
       ) : (
         <form className="commerce-box account-form" onSubmit={signIn}>
